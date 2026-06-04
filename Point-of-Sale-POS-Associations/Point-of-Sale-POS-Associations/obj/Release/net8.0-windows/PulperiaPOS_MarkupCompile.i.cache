@@ -1,0 +1,20 @@
+﻿PulperiaPOS
+1.0.0.0
+
+winexe
+C#
+.cs
+D:\Campa CRA\Programa\PulperiaPOS\PulperiaPOS\obj\Release\net8.0-windows\
+PulperiaPOS
+none
+false
+TRACE;RELEASE;NET;NET8_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;WINDOWS7_0_OR_GREATER
+D:\Campa CRA\Programa\PulperiaPOS\PulperiaPOS\App.xaml
+181997056632
+2-1150626435
+301878008025
+219-731736263
+ClienteForm.xaml;ClientePage.xaml;DonacionesPage.xaml;IngresoCajaPage.xaml;InventarioWindow.xaml;LoginWindow.xaml;MainWindow.xaml;ProductoForm.xaml;SaldoLiberadoPage.xaml;VentanaAdministrador.xaml;VentanaAnfitrion.xaml;VentanaEditarUsuario.xaml;VentanaUsuarios.xaml;VentasPage.xaml;Views\CierreCajaPage.xaml;Views\DetalleVentaWindow.xaml;Views\RetirosCajaPage.xaml;Views\VentasCrudWindow.xaml;
+
+False
+

@@ -1,0 +1,185 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Campa CRA\\Programa\\PulperiaPOS\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{972FADF3-50D5-4CC9-9CE9-68AA16399361}|PulperiaPOS\\PulperiaPOS.csproj|d:\\campa cra\\programa\\pulperiapos\\pulperiapos\\clientepage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{972FADF3-50D5-4CC9-9CE9-68AA16399361}|PulperiaPOS\\PulperiaPOS.csproj|solutionrelative:pulperiapos\\clientepage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{972FADF3-50D5-4CC9-9CE9-68AA16399361}|PulperiaPOS\\PulperiaPOS.csproj|d:\\campa cra\\programa\\pulperiapos\\pulperiapos\\clientepage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{972FADF3-50D5-4CC9-9CE9-68AA16399361}|PulperiaPOS\\PulperiaPOS.csproj|solutionrelative:pulperiapos\\clientepage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{972FADF3-50D5-4CC9-9CE9-68AA16399361}|PulperiaPOS\\PulperiaPOS.csproj|d:\\campa cra\\programa\\pulperiapos\\pulperiapos\\ventanausuarios.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{972FADF3-50D5-4CC9-9CE9-68AA16399361}|PulperiaPOS\\PulperiaPOS.csproj|solutionrelative:pulperiapos\\ventanausuarios.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{972FADF3-50D5-4CC9-9CE9-68AA16399361}|PulperiaPOS\\PulperiaPOS.csproj|d:\\campa cra\\programa\\pulperiapos\\pulperiapos\\ventanaeditarusuario.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{972FADF3-50D5-4CC9-9CE9-68AA16399361}|PulperiaPOS\\PulperiaPOS.csproj|solutionrelative:pulperiapos\\ventanaeditarusuario.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{972FADF3-50D5-4CC9-9CE9-68AA16399361}|PulperiaPOS\\PulperiaPOS.csproj|d:\\campa cra\\programa\\pulperiapos\\pulperiapos\\ventanausuarios.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{972FADF3-50D5-4CC9-9CE9-68AA16399361}|PulperiaPOS\\PulperiaPOS.csproj|solutionrelative:pulperiapos\\ventanausuarios.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{972FADF3-50D5-4CC9-9CE9-68AA16399361}|PulperiaPOS\\PulperiaPOS.csproj|d:\\campa cra\\programa\\pulperiapos\\pulperiapos\\saldoliberadopage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{972FADF3-50D5-4CC9-9CE9-68AA16399361}|PulperiaPOS\\PulperiaPOS.csproj|solutionrelative:pulperiapos\\saldoliberadopage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{972FADF3-50D5-4CC9-9CE9-68AA16399361}|PulperiaPOS\\PulperiaPOS.csproj|d:\\campa cra\\programa\\pulperiapos\\pulperiapos\\saldoliberadopage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{972FADF3-50D5-4CC9-9CE9-68AA16399361}|PulperiaPOS\\PulperiaPOS.csproj|solutionrelative:pulperiapos\\saldoliberadopage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{972FADF3-50D5-4CC9-9CE9-68AA16399361}|PulperiaPOS\\PulperiaPOS.csproj|d:\\campa cra\\programa\\pulperiapos\\pulperiapos\\clienteform.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{972FADF3-50D5-4CC9-9CE9-68AA16399361}|PulperiaPOS\\PulperiaPOS.csproj|solutionrelative:pulperiapos\\clienteform.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{972FADF3-50D5-4CC9-9CE9-68AA16399361}|PulperiaPOS\\PulperiaPOS.csproj|d:\\campa cra\\programa\\pulperiapos\\pulperiapos\\views\\cierrecajapage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{972FADF3-50D5-4CC9-9CE9-68AA16399361}|PulperiaPOS\\PulperiaPOS.csproj|solutionrelative:pulperiapos\\views\\cierrecajapage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{972FADF3-50D5-4CC9-9CE9-68AA16399361}|PulperiaPOS\\PulperiaPOS.csproj|d:\\campa cra\\programa\\pulperiapos\\pulperiapos\\views\\cierrecajapage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{972FADF3-50D5-4CC9-9CE9-68AA16399361}|PulperiaPOS\\PulperiaPOS.csproj|solutionrelative:pulperiapos\\views\\cierrecajapage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 1,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedHeight": 380,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "SaldoLiberadoPage.xaml.cs",
+              "DocumentMoniker": "D:\\Campa CRA\\Programa\\PulperiaPOS\\PulperiaPOS\\SaldoLiberadoPage.xaml.cs",
+              "RelativeDocumentMoniker": "PulperiaPOS\\SaldoLiberadoPage.xaml.cs",
+              "ToolTip": "D:\\Campa CRA\\Programa\\PulperiaPOS\\PulperiaPOS\\SaldoLiberadoPage.xaml.cs",
+              "RelativeToolTip": "PulperiaPOS\\SaldoLiberadoPage.xaml.cs",
+              "ViewState": "AgIAACoAAAAAAAAAAAAowDoAAABDAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-10T01:48:53.634Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "SaldoLiberadoPage.xaml",
+              "DocumentMoniker": "D:\\Campa CRA\\Programa\\PulperiaPOS\\PulperiaPOS\\SaldoLiberadoPage.xaml",
+              "RelativeDocumentMoniker": "PulperiaPOS\\SaldoLiberadoPage.xaml",
+              "ToolTip": "D:\\Campa CRA\\Programa\\PulperiaPOS\\PulperiaPOS\\SaldoLiberadoPage.xaml",
+              "RelativeToolTip": "PulperiaPOS\\SaldoLiberadoPage.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-06-10T01:48:50.487Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ClientePage.xaml.cs",
+              "DocumentMoniker": "D:\\Campa CRA\\Programa\\PulperiaPOS\\PulperiaPOS\\ClientePage.xaml.cs",
+              "RelativeDocumentMoniker": "PulperiaPOS\\ClientePage.xaml.cs",
+              "ToolTip": "D:\\Campa CRA\\Programa\\PulperiaPOS\\PulperiaPOS\\ClientePage.xaml.cs",
+              "RelativeToolTip": "PulperiaPOS\\ClientePage.xaml.cs",
+              "ViewState": "AgIAAEsAAAAAAAAAAAAUwHIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-10T01:30:08.111Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ClientePage.xaml",
+              "DocumentMoniker": "D:\\Campa CRA\\Programa\\PulperiaPOS\\PulperiaPOS\\ClientePage.xaml",
+              "RelativeDocumentMoniker": "PulperiaPOS\\ClientePage.xaml",
+              "ToolTip": "D:\\Campa CRA\\Programa\\PulperiaPOS\\PulperiaPOS\\ClientePage.xaml",
+              "RelativeToolTip": "PulperiaPOS\\ClientePage.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-06-10T01:35:16.522Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ClienteForm.xaml",
+              "DocumentMoniker": "D:\\Campa CRA\\Programa\\PulperiaPOS\\PulperiaPOS\\ClienteForm.xaml",
+              "RelativeDocumentMoniker": "PulperiaPOS\\ClienteForm.xaml",
+              "ToolTip": "D:\\Campa CRA\\Programa\\PulperiaPOS\\PulperiaPOS\\ClienteForm.xaml",
+              "RelativeToolTip": "PulperiaPOS\\ClienteForm.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-06-10T01:35:12.342Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "VentanaUsuarios.xaml.cs",
+              "DocumentMoniker": "D:\\Campa CRA\\Programa\\PulperiaPOS\\PulperiaPOS\\VentanaUsuarios.xaml.cs",
+              "RelativeDocumentMoniker": "PulperiaPOS\\VentanaUsuarios.xaml.cs",
+              "ToolTip": "D:\\Campa CRA\\Programa\\PulperiaPOS\\PulperiaPOS\\VentanaUsuarios.xaml.cs",
+              "RelativeToolTip": "PulperiaPOS\\VentanaUsuarios.xaml.cs",
+              "ViewState": "AgIAAJkAAAAAAAAAAAAuwMAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-10T01:22:35.265Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "VentanaUsuarios.xaml",
+              "DocumentMoniker": "D:\\Campa CRA\\Programa\\PulperiaPOS\\PulperiaPOS\\VentanaUsuarios.xaml",
+              "RelativeDocumentMoniker": "PulperiaPOS\\VentanaUsuarios.xaml",
+              "ToolTip": "D:\\Campa CRA\\Programa\\PulperiaPOS\\PulperiaPOS\\VentanaUsuarios.xaml",
+              "RelativeToolTip": "PulperiaPOS\\VentanaUsuarios.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-06-10T01:21:16.143Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "VentanaEditarUsuario.xaml.cs",
+              "DocumentMoniker": "D:\\Campa CRA\\Programa\\PulperiaPOS\\PulperiaPOS\\VentanaEditarUsuario.xaml.cs",
+              "RelativeDocumentMoniker": "PulperiaPOS\\VentanaEditarUsuario.xaml.cs",
+              "ToolTip": "D:\\Campa CRA\\Programa\\PulperiaPOS\\PulperiaPOS\\VentanaEditarUsuario.xaml.cs",
+              "RelativeToolTip": "PulperiaPOS\\VentanaEditarUsuario.xaml.cs",
+              "ViewState": "AgIAADAAAAAAAAAAAAAkwE8AAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-10T01:09:58.886Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "CierreCajaPage.xaml.cs",
+              "DocumentMoniker": "D:\\Campa CRA\\Programa\\PulperiaPOS\\PulperiaPOS\\Views\\CierreCajaPage.xaml.cs",
+              "RelativeDocumentMoniker": "PulperiaPOS\\Views\\CierreCajaPage.xaml.cs",
+              "ToolTip": "D:\\Campa CRA\\Programa\\PulperiaPOS\\PulperiaPOS\\Views\\CierreCajaPage.xaml.cs",
+              "RelativeToolTip": "PulperiaPOS\\Views\\CierreCajaPage.xaml.cs",
+              "ViewState": "AgIAAEgAAAAAAAAAAAAYwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-10T01:05:44.108Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "CierreCajaPage.xaml",
+              "DocumentMoniker": "D:\\Campa CRA\\Programa\\PulperiaPOS\\PulperiaPOS\\Views\\CierreCajaPage.xaml",
+              "RelativeDocumentMoniker": "PulperiaPOS\\Views\\CierreCajaPage.xaml",
+              "ToolTip": "D:\\Campa CRA\\Programa\\PulperiaPOS\\PulperiaPOS\\Views\\CierreCajaPage.xaml",
+              "RelativeToolTip": "PulperiaPOS\\Views\\CierreCajaPage.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-06-10T01:05:42.27Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
