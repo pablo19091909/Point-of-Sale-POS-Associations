@@ -36,18 +36,31 @@ namespace PulperiaPOS
             try
             {
                 using var connection = DBConnection.GetConnection();
-                string query = "SELECT idCliente, nombre FROM cliente";
+                string query = @"
+                    SELECT
+                        idCliente,
+                        nombre,
+                        codigo_empleado,
+                        departamento
+                    FROM cliente
+                    WHERE estado_empleado = N'Activo'
+                    ORDER BY nombre";
                 using var command = new SqlCommand(query, connection);
                 using var reader = command.ExecuteReader();
 
                 while (reader.Read())
                 {
-                    string nombre = reader["nombre"].ToString();
+                    string nombre = reader["nombre"].ToString() ?? "";
+                    string codigo = reader["codigo_empleado"]?.ToString() ?? "";
+                    string departamento = reader["departamento"]?.ToString() ?? "";
                     int id = Convert.ToInt32(reader["idCliente"]);
+                    string etiqueta = string.IsNullOrWhiteSpace(codigo) ? nombre : $"{codigo} - {nombre}";
+                    if (!string.IsNullOrWhiteSpace(departamento))
+                        etiqueta += $" ({departamento})";
 
                     ClienteComboBox.Items.Add(new ComboBoxItem
                     {
-                        Content = nombre,
+                        Content = etiqueta,
                         Tag = id
                     });
                 }

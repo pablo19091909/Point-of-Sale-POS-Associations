@@ -162,6 +162,74 @@ namespace PulperiaPOS.Services
             return Fill(command);
         }
 
+        public DataTable ObtenerResumenDeduccionPorCorte(int idCorte)
+        {
+            using var connection = DBConnection.GetConnection();
+            using var command = new SqlCommand(@"
+                SELECT
+                    cc.idCorte,
+                    cc.fechaInicio,
+                    cc.fechaFin,
+                    cc.estado AS estadoCorte,
+                    v.cliente_id AS idCliente,
+                    COALESCE(NULLIF(c.codigo_empleado, ''), c.comprobante, '') AS codigoEmpleado,
+                    COALESCE(c.nombre, 'Empleado no disponible') AS nombreEmpleado,
+                    COALESCE(c.departamento, '') AS departamento,
+                    COALESCE(c.puesto, '') AS puesto,
+                    COUNT(*) AS cantidadConsumos,
+                    SUM(CAST(v.total AS DECIMAL(18,2))) AS totalConsumido
+                FROM dbo.CorteConsumo cc
+                INNER JOIN dbo.ventas v ON v.idCorte = cc.idCorte
+                LEFT JOIN dbo.cliente c ON c.idCliente = v.cliente_id
+                WHERE cc.idCorte = @idCorte
+                  AND ISNULL(v.estado_corte, N'Pendiente') <> N'Anulado'
+                GROUP BY
+                    cc.idCorte,
+                    cc.fechaInicio,
+                    cc.fechaFin,
+                    cc.estado,
+                    v.cliente_id,
+                    c.codigo_empleado,
+                    c.comprobante,
+                    c.departamento,
+                    c.puesto,
+                    c.nombre
+                ORDER BY c.nombre;", connection);
+
+            command.Parameters.AddWithValue("@idCorte", idCorte);
+            return Fill(command);
+        }
+
+        public DataTable ObtenerDetalleDeduccionPorCorte(int idCorte)
+        {
+            using var connection = DBConnection.GetConnection();
+            using var command = new SqlCommand(@"
+                SELECT
+                    cc.idCorte,
+                    v.factura,
+                    v.fecha,
+                    COALESCE(NULLIF(c.codigo_empleado, ''), c.comprobante, '') AS codigoEmpleado,
+                    COALESCE(c.nombre, 'Empleado no disponible') AS empleado,
+                    COALESCE(c.departamento, '') AS departamento,
+                    COALESCE(c.puesto, '') AS puesto,
+                    dv.producto_id AS idProducto,
+                    i.nombre AS producto,
+                    dv.cantidad,
+                    dv.precio_unitario,
+                    CAST(dv.cantidad * dv.precio_unitario AS DECIMAL(18,2)) AS subtotal
+                FROM dbo.CorteConsumo cc
+                INNER JOIN dbo.ventas v ON v.idCorte = cc.idCorte
+                INNER JOIN dbo.DetalleVenta dv ON dv.factura = v.factura
+                INNER JOIN dbo.inventario i ON i.idProducto = dv.producto_id
+                LEFT JOIN dbo.cliente c ON c.idCliente = v.cliente_id
+                WHERE cc.idCorte = @idCorte
+                  AND ISNULL(v.estado_corte, N'Pendiente') <> N'Anulado'
+                ORDER BY c.nombre, v.fecha, v.factura, i.nombre;", connection);
+
+            command.Parameters.AddWithValue("@idCorte", idCorte);
+            return Fill(command);
+        }
+
         public void CerrarCorte(int idCorte)
         {
             CambiarEstadoCorte(idCorte, "Cerrado");

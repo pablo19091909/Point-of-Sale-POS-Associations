@@ -120,6 +120,12 @@
                         <Button Content="Ver detalle" Click="VerDetalleCorte_Click"
                                 Width="100" Height="32" Margin="0,0,8,0"
                                 Background="#3498db" Foreground="White"/>
+                        <Button Content="Exportar reporte" Click="ExportarReporte_Click"
+                                Width="120" Height="32" Margin="0,0,8,0"
+                                Background="#17a2b8" Foreground="White"/>
+                        <Button Content="Exportar detalle" Click="ExportarDetalle_Click"
+                                Width="115" Height="32" Margin="0,0,8,0"
+                                Background="#17a2b8" Foreground="White"/>
                         <Button Content="Cerrar corte" Click="CerrarCorte_Click"
                                 Width="110" Height="32" Margin="0,0,8,0"
                                 Background="#28a745" Foreground="White"/>
@@ -133,19 +139,34 @@
                 </Grid>
             </GroupBox>
 
-            <GroupBox Header="Totales por empleado del corte seleccionado" Grid.Row="1" Grid.Column="0" Margin="0,10,10,0" Background="White">
-                <DataGrid x:Name="ResumenCorteDataGrid"
-                          AutoGenerateColumns="False"
-                          IsReadOnly="True"
-                          CanUserAddRows="False"
-                          HeadersVisibility="Column"
-                          Margin="8">
-                    <DataGrid.Columns>
-                        <DataGridTextColumn Header="Empleado / Asociado" Binding="{Binding empleado}" Width="*"/>
-                        <DataGridTextColumn Header="Cantidad" Binding="{Binding cantidadConsumos}" Width="90"/>
-                        <DataGridTextColumn Header="Total" Binding="{Binding totalEmpleado}" Width="120"/>
-                    </DataGrid.Columns>
-                </DataGrid>
+            <GroupBox Header="Reporte de deduccion por empleado" Grid.Row="1" Grid.Column="0" Margin="0,10,10,0" Background="White">
+                <Grid Margin="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock x:Name="ReporteInfoTextBlock"
+                               Text="Seleccione un corte para ver el reporte de deduccion."
+                               FontWeight="Bold"
+                               Margin="0,0,0,8"/>
+
+                    <DataGrid x:Name="ResumenCorteDataGrid"
+                              Grid.Row="1"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              HeadersVisibility="Column">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Codigo" Binding="{Binding codigoEmpleado}" Width="90"/>
+                            <DataGridTextColumn Header="Empleado / Asociado" Binding="{Binding nombreEmpleado}" Width="*"/>
+                            <DataGridTextColumn Header="Departamento" Binding="{Binding departamento}" Width="115"/>
+                            <DataGridTextColumn Header="Puesto" Binding="{Binding puesto}" Width="105"/>
+                            <DataGridTextColumn Header="Consumos" Binding="{Binding cantidadConsumos}" Width="80"/>
+                            <DataGridTextColumn Header="Total a deducir" Binding="{Binding totalConsumido}" Width="120"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
             </GroupBox>
 
             <GroupBox Header="Consumos incluidos" Grid.Row="1" Grid.Column="1" Margin="10,10,0,0" Background="White">
@@ -168,7 +189,7 @@
         </Grid>
 
         <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
-            <TextBlock Text="Exportacion pendiente para una fase posterior."
+            <TextBlock Text="CSV usa punto y coma para compatibilidad con Excel local."
                        Foreground="LightGray"
                        VerticalAlignment="Center"
                        FontStyle="Italic"

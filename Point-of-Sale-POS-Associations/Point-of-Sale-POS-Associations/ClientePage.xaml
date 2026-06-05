@@ -68,7 +68,7 @@
                      Width="250"
                      Height="30"
                      Style="{StaticResource PlaceholderTextBox}"
-                     Tag="Buscar empleado por nombre o ID"
+                     Tag="Buscar por codigo, nombre, cedula o departamento"
                      TextChanged="BtnBuscar_Click"/>
             <Button Content="Buscar" Width="70" Margin="5,0" Click="BtnBuscar_Click"/>
             <Button Content="Volver" Width="80" Margin="5,0"
@@ -86,10 +86,16 @@
                   HorizontalAlignment="Stretch"
                   VerticalAlignment="Stretch">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="ID Empleado" Binding="{Binding idCliente}" Width="Auto"/>
+                <DataGridTextColumn Header="ID" Binding="{Binding idCliente}" Width="60"/>
+                <DataGridTextColumn Header="Codigo" Binding="{Binding codigo_empleado}" Width="100"/>
+                <DataGridTextColumn Header="Cedula" Binding="{Binding cedula}" Width="110"/>
                 <DataGridTextColumn Header="Nombre" Binding="{Binding nombre}" Width="*"/>
-                <DataGridTextColumn Header="Saldo" Binding="{Binding saldo}" Width="Auto"/>
-                <DataGridTextColumn Header="Comprobante" Binding="{Binding comprobante}" Width="*"/>
+                <DataGridTextColumn Header="Departamento" Binding="{Binding departamento}" Width="130"/>
+                <DataGridTextColumn Header="Puesto" Binding="{Binding puesto}" Width="130"/>
+                <DataGridTextColumn Header="Correo" Binding="{Binding correo}" Width="160"/>
+                <DataGridTextColumn Header="Telefono" Binding="{Binding telefono}" Width="100"/>
+                <DataGridTextColumn Header="Estado" Binding="{Binding estado_empleado}" Width="90"/>
+                <DataGridTextColumn Header="Limite" Binding="{Binding limite_consumo}" Width="90"/>
                 <DataGridTemplateColumn Header="Acción" Width="120" Visibility="Collapsed">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
