@@ -50,7 +50,9 @@ namespace PulperiaPOS.Views
                             v.monto_pagado,
                             v.vuelto,
                             v.cliente_id,
-                            v.usuario_id
+                            v.usuario_id,
+                            v.idCorte,
+                            v.estado_corte
                         FROM ventas v
                         LEFT JOIN cliente c ON v.cliente_id = c.idCliente";
 
@@ -62,7 +64,7 @@ namespace PulperiaPOS.Views
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error cargando ventas: " + ex.Message);
+                MessageBox.Show("No se pudo cargar el historial de consumos.\n\nDetalle: " + ex.Message);
             }
         }
 
@@ -151,7 +153,7 @@ namespace PulperiaPOS.Views
 
             if (VentasDataGrid.SelectedItem is not DataRowView ventaSeleccionada)
             {
-                MessageBox.Show("Error al obtener la venta seleccionada.");
+                MessageBox.Show("No se pudo obtener el consumo seleccionado.");
                 return;
             }
 

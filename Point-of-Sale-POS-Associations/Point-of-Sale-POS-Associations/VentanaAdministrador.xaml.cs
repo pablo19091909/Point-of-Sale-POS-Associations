@@ -57,6 +57,11 @@ namespace PulperiaPOS
             CortesConsumoWindow cortesConsumoWindow = new CortesConsumoWindow();
             cortesConsumoWindow.ShowDialog();
         }
+        private void BtnGestionConsumos_Click(object sender, RoutedEventArgs e)
+        {
+            VentasCrudWindow ventasCrudWindow = new VentasCrudWindow();
+            ventasCrudWindow.ShowDialog();
+        }
         private void BtnDonacionesPage_Click(object sender, RoutedEventArgs e)
         {
             DonacionesPage donacionesPage = new DonacionesPage();

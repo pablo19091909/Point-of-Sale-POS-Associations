@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PulperiaPOS")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+07060eb0f580ed9b2e5e1f7c60c1ec91c9632e77")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+95f1e77d4cfb1d77d38bd6b5fcf67e6a7891ddd5")]
 [assembly: System.Reflection.AssemblyProductAttribute("PulperiaPOS")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PulperiaPOS")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -120,7 +120,7 @@ namespace PulperiaPOS.Views
             }
 
             var confirmacion = MessageBox.Show(
-                "¿Desea cerrar este corte? Los consumos incluidos no podran modificarse ni eliminarse.",
+                "¿Desea cerrar este corte? Los consumos incluidos no podrán modificarse ni eliminarse.",
                 "Cerrar corte",
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Question);
@@ -151,7 +151,7 @@ namespace PulperiaPOS.Views
             }
 
             var confirmacion = MessageBox.Show(
-                "¿Desea anular este corte? Los consumos volveran a quedar pendientes si el corte no esta cerrado.",
+                "¿Desea anular este corte? Los consumos volverán a quedar pendientes si el corte no está cerrado.",
                 "Anular corte",
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Question);
@@ -367,7 +367,7 @@ namespace PulperiaPOS.Views
 
             string estado = row["estado"]?.ToString() ?? string.Empty;
             if (estado.Equals("Abierto", StringComparison.OrdinalIgnoreCase))
-                MessageBox.Show("Este corte aun esta abierto. Se recomienda cerrarlo antes de usarlo para deduccion de planilla.");
+                MessageBox.Show("Este corte aún está abierto. Se recomienda cerrarlo antes de usarlo para deducción de planilla.");
         }
 
         private void AdvertirSiTotalNoCoincide(DataTable resumen)

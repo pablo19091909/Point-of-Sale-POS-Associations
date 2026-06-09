@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:PulperiaPOS"
         mc:Ignorable="d"
-        Title="Gestión de Inventario" Height="500" Width="800"
+        Title="Inventario" Height="500" Width="800"
         Icon="{DynamicResource AppIcon}"
         WindowStartupLocation="CenterScreen"
         Background="#FF144734"
@@ -32,7 +32,7 @@
 
             <!-- Caja de búsqueda -->
             <TextBox x:Name="txtBuscar" Grid.Column="0" Margin="0,0,10,0"
-             Text="Buscar producto por ID o Nombre" Foreground="Gray"
+             Text="Buscar producto por código o nombre" Foreground="Gray"
              GotFocus="txtBuscar_GotFocus" LostFocus="txtBuscar_LostFocus"
              TextChanged="txtBuscar_TextChanged" Height="30"/>
 
@@ -70,11 +70,11 @@
                   HorizontalAlignment="Stretch"
                   VerticalAlignment="Stretch">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="ID" Binding="{Binding idProducto}" Width="Auto"/>
+                <DataGridTextColumn Header="Código producto" Binding="{Binding idProducto}" Width="120"/>
                 <DataGridTextColumn Header="Nombre" Binding="{Binding nombre}" Width="*"/>
                 <DataGridTextColumn Header="Proveedor" Binding="{Binding proveedor}" Width="*"/>
-                <DataGridTextColumn Header="Costo" Binding="{Binding costo}" Width="Auto"/>
-                <DataGridTextColumn Header="Precio" Binding="{Binding precio}" Width="Auto"/>
+                <DataGridTextColumn Header="Precio compra" Binding="{Binding costo}" Width="110"/>
+                <DataGridTextColumn Header="Precio venta" Binding="{Binding precio}" Width="110"/>
                 <DataGridTextColumn Header="Stock" Binding="{Binding stock}" Width="Auto"/>
                 <DataGridTextColumn Header="Vendido" Binding="{Binding vendido}" Width="Auto"/>
                 <DataGridTemplateColumn Header="Acciones">

@@ -23,6 +23,12 @@
 
         <!-- Encabezado: Botones de acción -->
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,0,10" Grid.Row="0">
+            <TextBlock Text="Gestión de Consumos"
+                       Foreground="White"
+                       FontSize="24"
+                       FontWeight="Bold"
+                       VerticalAlignment="Center"
+                       Margin="0,0,20,0"/>
             <Button Content="Eliminar Consumo" Click="EliminarVenta_Click"
                     Width="130" Height="35" Margin="5,0"
                     Background="#dc3545" Foreground="White"/>
@@ -53,8 +59,10 @@
                 <DataGridTextColumn Header="Total consumo" Binding="{Binding total}" Width="100"/>
                 <DataGridTextColumn Header="Fecha" Binding="{Binding fecha}" Width="100"/>
                 <DataGridTextColumn Header="Hora" Binding="{Binding hora}" Width="100"/>
-                <DataGridTextColumn Header="ID Usuario" Binding="{Binding usuario_id}" Width="100"/>
+                <DataGridTextColumn Header="Estado corte" Binding="{Binding estado_corte}" Width="110"/>
+                <DataGridTextColumn Header="ID Corte" Binding="{Binding idCorte}" Width="80"/>
                 <DataGridTextColumn Header="Tipo" Binding="{Binding metodo_pago}" Width="120"/>
+                <DataGridTextColumn Header="ID Usuario" Binding="{Binding usuario_id}" Width="100" Visibility="Collapsed"/>
                 <DataGridTextColumn Header="Voucher" Binding="{Binding numero_voucher}" Width="120" Visibility="Collapsed"/>
                 <DataGridTextColumn Header="Comprobante" Binding="{Binding numero_comprobante}" Width="120" Visibility="Collapsed"/>
                 <DataGridTextColumn Header="Monto Pagado" Binding="{Binding monto_pagado}" Width="100" Visibility="Collapsed"/>
@@ -78,7 +86,7 @@
         </DataGrid>
 
         <!-- Pie de página -->
-        <TextBlock Text="* Seleccione un consumo para eliminar o ver su detalle."
+        <TextBlock Text="* Los consumos incluidos en cortes cerrados no pueden modificarse ni eliminarse. La reimpresión sigue disponible."
                    Grid.Row="2"
                    Foreground="LightGray"
                    Margin="0,5,0,0"

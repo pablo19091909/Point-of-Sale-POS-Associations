@@ -34,7 +34,7 @@
                 </Grid.RowDefinitions>
 
                 <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,10,10">
-                    <Label Content="Codigo empleado/asociado:" Foreground="White"/>
+                    <Label Content="Codigo empleado/asociado *:" Foreground="White"/>
                     <TextBox x:Name="txtCodigoEmpleado"/>
                 </StackPanel>
 
@@ -47,7 +47,7 @@
                 </StackPanel>
 
                 <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Margin="0,0,0,10">
-                    <Label Content="Nombre del empleado/asociado:" Foreground="White"/>
+                    <Label Content="Nombre del empleado/asociado *:" Foreground="White"/>
                     <TextBox x:Name="txtNombre"/>
                 </StackPanel>
 

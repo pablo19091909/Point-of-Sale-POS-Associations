@@ -61,7 +61,7 @@
         <StackPanel Orientation="Horizontal" Margin="0,0,0,10" Grid.Row="0" HorizontalAlignment="Stretch" Background="#FF144734">
             <StackPanel Margin="5" Width="250">
                 <TextBlock Text="Empleado / Asociado:" FontWeight="Bold" Foreground="White"/>
-                <ComboBox x:Name="ClienteComboBox" SelectionChanged="ClienteComboBox_SelectionChanged"/>
+                <ComboBox x:Name="ClienteComboBox" SelectionChanged="ClienteComboBox_SelectionChanged" ToolTip="Seleccione un empleado/asociado activo"/>
             </StackPanel>
 
             <StackPanel x:Name="CamposAdicionalesPanel" Margin="5" Width="200" Visibility="Collapsed">
@@ -114,14 +114,14 @@
             <!-- Búsqueda -->
             <StackPanel Orientation="Horizontal" Margin="0,0,0,10" Grid.Row="0">
                 <StackPanel Margin="5">
-                    <TextBlock Text="Buscar producto por nombre o código:" FontWeight="Bold" Margin="0,0,0,5" Foreground="White"/>
+                    <TextBlock Text="Producto:" FontWeight="Bold" Margin="0,0,0,5" Foreground="White"/>
                     <TextBox x:Name="BuscarProductoTextBox"
                              Style="{StaticResource PlaceholderTextBox}"
-                             Tag="Buscar producto por ID o Nombre"
+                             Tag="Buscar producto por código o nombre"
                              KeyDown="BuscarProductoTextBox_KeyDown"
                              Width="300"/>
                 </StackPanel>
-                <Button Content="Agregar Producto" Click="AgregarProducto_Click" Margin="5" VerticalAlignment="Bottom"
+                <Button Content="Agregar producto" Click="AgregarProducto_Click" Margin="5" VerticalAlignment="Bottom"
                         Background="#28a745" Foreground="White"/>
             </StackPanel>
 
@@ -131,7 +131,7 @@
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="Nombre" Binding="{Binding Nombre}" Width="*"/>
                     <DataGridTextColumn Header="Cantidad" Binding="{Binding Cantidad, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="100" IsReadOnly="False"/>
-                    <DataGridTextColumn Header="Precio Unitario" Binding="{Binding PrecioUnitario}" Width="120"/>
+                    <DataGridTextColumn Header="Precio unitario" Binding="{Binding PrecioUnitario}" Width="120"/>
                     <DataGridTextColumn Header="Subtotal" Binding="{Binding Subtotal}" Width="120"/>
                     <DataGridTemplateColumn Header="Acciones" Width="100">
                         <DataGridTemplateColumn.CellTemplate>
@@ -151,13 +151,13 @@
             <CheckBox x:Name="ImprimirReciboCheckBox" Content="Imprimir recibo" IsChecked="True" Foreground="White" Margin="10"/>
             <TextBlock Text="Total consumo:" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" Margin="5" Foreground="White"/>
             <TextBlock x:Name="TotalVentaTextBlock" Text="₡0.00" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" Margin="5" Foreground="White"/>
-            <Button x:Name="PagarButton" Content="Registrar consumo interno" Click="Pagar_Click" Margin="5" Background="#28a745" Foreground="White" Width="180"/>
+            <Button x:Name="PagarButton" Content="Registrar consumo" Click="Pagar_Click" Margin="5" Background="#28a745" Foreground="White" Width="170"/>
         </StackPanel>
 
         <StackPanel Orientation="Horizontal" Margin="0,10,0,0" Grid.Row="2" HorizontalAlignment="Left">
-            <Button Content="Ver Consumos" Width="120" Margin="5" Click="VerVentas_Click"
+            <Button Content="Gestión de consumos" Width="150" Margin="5" Click="VerVentas_Click"
                     Background="#FF3498DB" Foreground="White"/>
-            <Button Content="Limpiar Todo" Click="LimpiarTodo_Click" Margin="5" Background="#ccc" Width="100"/>
+            <Button Content="Limpiar" Click="LimpiarTodo_Click" Margin="5" Background="#ccc" Width="90"/>
             <Button Content="Volver" Click="BtnVolver_Click" Width="80" Height="30"
                     Background="#fd7e14" Foreground="White"/>
         </StackPanel>

@@ -51,6 +51,20 @@
                 <TextBlock x:Name="txtPorcentaje" Foreground="White" Margin="10,0,0,0" VerticalAlignment="Center"/>
             </StackPanel>
 
+            <CheckBox x:Name="chkRedondearPrecio"
+                      Content="Redondear precio final"
+                      Foreground="White"
+                      Margin="0,4,0,8"
+                      Checked="OpcionesPrecio_Changed"
+                      Unchecked="OpcionesPrecio_Changed"/>
+
+            <CheckBox x:Name="chkEditarPrecioManual"
+                      Content="Editar precio manualmente"
+                      Foreground="White"
+                      Margin="0,0,0,8"
+                      Checked="OpcionesPrecio_Changed"
+                      Unchecked="OpcionesPrecio_Changed"/>
+
             <TextBlock Text="Precio (calculado):" Foreground="White" Margin="0,10,0,5"/>
             <TextBox x:Name="txtPrecio" IsReadOnly="True" Background="#eee"/>
 
@@ -58,7 +72,13 @@
             <TextBox x:Name="txtStock"/>
 
             <TextBlock Text="Vendido:" Foreground="White" Margin="0,10,0,5"/>
-            <TextBox x:Name="txtVendido"/>
+            <CheckBox x:Name="chkEditarVendido"
+                      Content="Editar vendidos"
+                      Foreground="White"
+                      Margin="0,0,0,8"
+                      Checked="chkEditarVendido_Changed"
+                      Unchecked="chkEditarVendido_Changed"/>
+            <TextBox x:Name="txtVendido" IsReadOnly="True" Background="#eee"/>
         </StackPanel>
 
         <!-- Botones Guardar y Cancelar -->

@@ -74,7 +74,7 @@ namespace PulperiaPOS
         }
         private void txtBuscar_TextChanged(object sender, TextChangedEventArgs e)
         {
-            if (txtBuscar.Text != "Buscar producto por ID o Nombre")
+            if (txtBuscar.Text != "Buscar producto por código o nombre")
             {
                 CargarInventario(txtBuscar.Text.Trim());
             }
@@ -101,7 +101,7 @@ namespace PulperiaPOS
         {
             if (dgInventario.SelectedItem is Producto producto)
             {
-                var result = MessageBox.Show("¿Desea eliminar este producto?", "Confirmar", MessageBoxButton.YesNo);
+                var result = MessageBox.Show($"¿Desea eliminar el producto '{producto.nombre}'?", "Confirmar eliminación", MessageBoxButton.YesNo, MessageBoxImage.Warning);
                 if (result == MessageBoxResult.Yes)
                 {
                     using var conn = DBConnection.GetConnection();
@@ -110,14 +110,14 @@ namespace PulperiaPOS
                     cmd.ExecuteNonQuery();
 
                     CargarInventario();
+                    MessageBox.Show("Producto eliminado correctamente.");
                 }
-                MessageBox.Show("Producto Eliminado correctamente.");
             }
         }
 
         private void txtBuscar_GotFocus(object sender, RoutedEventArgs e)
         {
-            if (txtBuscar.Text == "Buscar producto por ID o Nombre")
+            if (txtBuscar.Text == "Buscar producto por código o nombre")
             {
                 txtBuscar.Text = "";
                 txtBuscar.Foreground = System.Windows.Media.Brushes.Black;
@@ -128,7 +128,7 @@ namespace PulperiaPOS
         {
             if (string.IsNullOrWhiteSpace(txtBuscar.Text))
             {
-                txtBuscar.Text = "Buscar producto por ID o Nombre";
+                txtBuscar.Text = "Buscar producto por código o nombre";
                 txtBuscar.Foreground = System.Windows.Media.Brushes.Gray;
             }
         }

@@ -63,7 +63,7 @@ namespace PulperiaPOS
 
             if (string.IsNullOrWhiteSpace(nombre))
             {
-                MessageBox.Show("El nombre del empleado/asociado es obligatorio.");
+                MessageBox.Show("Debe ingresar el nombre del empleado/asociado.");
                 return;
             }
 

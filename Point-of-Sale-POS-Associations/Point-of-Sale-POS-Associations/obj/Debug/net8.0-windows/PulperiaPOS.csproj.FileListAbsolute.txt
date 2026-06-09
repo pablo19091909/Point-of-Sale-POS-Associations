@@ -227,7 +227,6 @@ D:\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\Point-of-Sale-P
 D:\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\obj\Debug\net8.0-windows\PulperiaPOS.genruntimeconfig.cache
 D:\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\obj\Debug\net8.0-windows\ref\PulperiaPOS.dll
 D:\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\bin\Debug\net8.0-windows\appsettings.json
-D:\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\bin\Debug\net8.0-windows\PulperiaPOS.exe
 D:\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\bin\Debug\net8.0-windows\Resources\icono.ico
 D:\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\bin\Debug\net8.0-windows\Resources\logo.png
 D:\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\bin\Debug\net8.0-windows\PulperiaPOS.deps.json
@@ -291,3 +290,4 @@ D:\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\Point-of-Sale-P
 D:\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\obj\Debug\net8.0-windows\Views\CortesConsumoWindow.baml
 D:\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\obj\Debug\net8.0-windows\Views\CortesConsumoWindow.g.cs
 D:\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\obj\Debug\net8.0-windows\PulperiaPOS.sourcelink.json
+D:\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\bin\Debug\net8.0-windows\PulperiaPOS.exe

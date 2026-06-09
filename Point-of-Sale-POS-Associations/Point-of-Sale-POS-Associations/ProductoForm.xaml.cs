@@ -23,10 +23,15 @@ namespace PulperiaPOS
     public partial class ProductoForm : Window
     {
         private Producto productoEditado;
+        private bool cargandoDatos;
 
         public ProductoForm(Producto producto = null)
         {
             InitializeComponent();
+            cargandoDatos = true;
+            sliderGanancia.Value = 30;
+            txtVendido.Text = "0";
+
             if (producto != null)
             {
                 productoEditado = producto;
@@ -38,8 +43,13 @@ namespace PulperiaPOS
                 txtPrecio.Text = producto.precio.ToString("F2");
                 txtStock.Text = producto.stock.ToString();
                 txtVendido.Text = producto.vendido.ToString();
+                chkEditarPrecioManual.IsChecked = true;
             }
-            sliderGanancia.Value = 30;
+
+            cargandoDatos = false;
+            ActualizarEstadoPrecio();
+            ActualizarEstadoVendido();
+            ActualizarPrecio();
         }
 
         private void BtnGuardar_Click(object sender, RoutedEventArgs e)
@@ -125,11 +135,7 @@ namespace PulperiaPOS
             int ganancia = (int)sliderGanancia.Value;
             lblGananciaSeleccionada.Text = $"{ganancia}%";
 
-            if (decimal.TryParse(txtCosto.Text, out decimal costo))
-            {
-                decimal precio = costo + (costo * ganancia / 100);
-                txtPrecio.Text = Math.Round(precio, 2).ToString("F2");
-            }
+            ActualizarPrecio();
         }
 
 
@@ -140,16 +146,61 @@ namespace PulperiaPOS
 
         private void ActualizarPrecio()
         {
+            if (cargandoDatos || txtPrecio == null || chkEditarPrecioManual == null)
+                return;
+
+            if (chkEditarPrecioManual.IsChecked == true)
+                return;
+
             if (decimal.TryParse(txtCosto.Text, out decimal costo))
             {
                 decimal porcentaje = (decimal)sliderGanancia.Value / 100;
                 decimal precioCalculado = costo * (1 + porcentaje);
+                if (chkRedondearPrecio?.IsChecked == true)
+                    precioCalculado = RedondearAMultiploDeCinco(precioCalculado);
+
                 txtPrecio.Text = precioCalculado.ToString("F2");
             }
             else
             {
                 txtPrecio.Text = "";
             }
+        }
+
+        private static decimal RedondearAMultiploDeCinco(decimal valor)
+        {
+            return Math.Round(valor / 5, 0, MidpointRounding.AwayFromZero) * 5;
+        }
+
+        private void OpcionesPrecio_Changed(object sender, RoutedEventArgs e)
+        {
+            ActualizarEstadoPrecio();
+            ActualizarPrecio();
+        }
+
+        private void ActualizarEstadoPrecio()
+        {
+            if (txtPrecio == null || chkEditarPrecioManual == null)
+                return;
+
+            bool editarManual = chkEditarPrecioManual.IsChecked == true;
+            txtPrecio.IsReadOnly = !editarManual;
+            txtPrecio.Background = editarManual ? Brushes.White : new SolidColorBrush(Color.FromRgb(238, 238, 238));
+        }
+
+        private void chkEditarVendido_Changed(object sender, RoutedEventArgs e)
+        {
+            ActualizarEstadoVendido();
+        }
+
+        private void ActualizarEstadoVendido()
+        {
+            if (txtVendido == null || chkEditarVendido == null)
+                return;
+
+            bool editarVendido = chkEditarVendido.IsChecked == true;
+            txtVendido.IsReadOnly = !editarVendido;
+            txtVendido.Background = editarVendido ? Brushes.White : new SolidColorBrush(Color.FromRgb(238, 238, 238));
         }
 
     }

@@ -306,7 +306,7 @@ public static class RawPrinterHelper
             sb.AppendLine("Fecha: " + fechaHora);
 
         if (!string.IsNullOrWhiteSpace(nombreEmpleado))
-            sb.AppendLine("Empleado: " + nombreEmpleado);
+            sb.AppendLine("Empleado/Asoc: " + nombreEmpleado);
 
         if (!string.IsNullOrWhiteSpace(nombreUsuario))
             sb.AppendLine("Registrado por: " + nombreUsuario);

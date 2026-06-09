@@ -10,6 +10,41 @@
         Background="#FF144734"
         Icon="{DynamicResource AppIcon}">
 
+    <Window.Resources>
+        <Style x:Key="SectionTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#1f2937"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+        </Style>
+
+        <Style x:Key="SectionHint" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="#4b5563"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+        </Style>
+
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="RowBackground" Value="White"/>
+            <Setter Property="AlternatingRowBackground" Value="#FFF4F6F8"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+        </Style>
+
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#e5eef7"/>
+            <Setter Property="Foreground" Value="#111827"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="BorderBrush" Value="#cbd5e1"/>
+            <Setter Property="BorderThickness" Value="0,0,1,1"/>
+        </Style>
+    </Window.Resources>
+
     <Grid Margin="20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -78,114 +113,131 @@
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
-            <GroupBox Header="Vista previa por empleado/asociado" Grid.Row="0" Grid.Column="0" Margin="0,0,10,10" Background="White">
-                <DataGrid x:Name="PendientesDataGrid"
-                          AutoGenerateColumns="False"
-                          IsReadOnly="True"
-                          CanUserAddRows="False"
-                          HeadersVisibility="Column"
-                          Margin="8">
-                    <DataGrid.Columns>
-                        <DataGridTextColumn Header="Empleado / Asociado" Binding="{Binding empleado}" Width="*"/>
-                        <DataGridTextColumn Header="Cantidad" Binding="{Binding cantidadConsumos}" Width="90"/>
-                        <DataGridTextColumn Header="Total" Binding="{Binding totalEmpleado}" Width="120"/>
-                    </DataGrid.Columns>
-                </DataGrid>
-            </GroupBox>
-
-            <GroupBox Header="Historial de cortes" Grid.Row="0" Grid.Column="1" Margin="10,0,0,10" Background="White">
-                <Grid Margin="8">
+            <Border Grid.Row="0" Grid.Column="0" Background="White" Padding="12" Margin="0,0,10,10">
+                <Grid>
                     <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Vista previa por empleado/asociado" Style="{StaticResource SectionTitle}"/>
+                    <TextBlock Grid.Row="1" Text="Muestra los consumos pendientes del rango antes de crear el corte." Style="{StaticResource SectionHint}"/>
+
+                    <DataGrid x:Name="PendientesDataGrid" Grid.Row="2">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Empleado / Asociado" Binding="{Binding empleado}" Width="*"/>
+                            <DataGridTextColumn Header="Consumos" Binding="{Binding cantidadConsumos}" Width="90"/>
+                            <DataGridTextColumn Header="Total" Binding="{Binding totalEmpleado}" Width="120"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="0" Grid.Column="1" Background="White" Padding="12" Margin="10,0,0,10">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
 
+                    <TextBlock Text="Historial de cortes" Style="{StaticResource SectionTitle}"/>
+                    <TextBlock Grid.Row="1" Text="Seleccione un corte para ver sus consumos, cerrar, anular o exportar reportes." Style="{StaticResource SectionHint}"/>
+
                     <DataGrid x:Name="CortesDataGrid"
-                              AutoGenerateColumns="False"
-                              IsReadOnly="True"
-                              CanUserAddRows="False"
-                              SelectionChanged="CortesDataGrid_SelectionChanged"
-                              HeadersVisibility="Column">
+                              Grid.Row="2"
+                              SelectionChanged="CortesDataGrid_SelectionChanged">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Corte" Binding="{Binding idCorte}" Width="70"/>
-                            <DataGridTextColumn Header="Inicio" Binding="{Binding fechaInicio}" Width="100"/>
-                            <DataGridTextColumn Header="Fin" Binding="{Binding fechaFin}" Width="100"/>
+                            <DataGridTextColumn Header="Inicio" Binding="{Binding fechaInicio}" Width="110"/>
+                            <DataGridTextColumn Header="Fin" Binding="{Binding fechaFin}" Width="110"/>
                             <DataGridTextColumn Header="Estado" Binding="{Binding estado}" Width="90"/>
                             <DataGridTextColumn Header="Total" Binding="{Binding totalCorte}" Width="110"/>
-                            <DataGridTextColumn Header="Creacion" Binding="{Binding fechaCreacion}" Width="140"/>
+                            <DataGridTextColumn Header="Creación" Binding="{Binding fechaCreacion}" Width="150"/>
                         </DataGrid.Columns>
                     </DataGrid>
 
-                    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
-                        <Button Content="Ver detalle" Click="VerDetalleCorte_Click"
-                                Width="100" Height="32" Margin="0,0,8,0"
-                                Background="#3498db" Foreground="White"/>
-                        <Button Content="Exportar reporte" Click="ExportarReporte_Click"
-                                Width="120" Height="32" Margin="0,0,8,0"
-                                Background="#17a2b8" Foreground="White"/>
-                        <Button Content="Exportar detalle" Click="ExportarDetalle_Click"
-                                Width="115" Height="32" Margin="0,0,8,0"
-                                Background="#17a2b8" Foreground="White"/>
-                        <Button Content="Cerrar corte" Click="CerrarCorte_Click"
-                                Width="110" Height="32" Margin="0,0,8,0"
-                                Background="#28a745" Foreground="White"/>
-                        <Button Content="Anular corte" Click="AnularCorte_Click"
-                                Width="110" Height="32" Margin="0,0,8,0"
-                                Background="#dc3545" Foreground="White"/>
-                        <Button Content="Refrescar" Click="Refrescar_Click"
-                                Width="90" Height="32"
-                                Background="#6c757d" Foreground="White"/>
-                    </StackPanel>
+                    <ScrollViewer Grid.Row="3" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" Margin="0,10,0,0">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Content="Ver detalle" Click="VerDetalleCorte_Click"
+                                    Width="100" Height="32" Margin="0,0,8,0"
+                                    Background="#3498db" Foreground="White"/>
+                            <Button Content="Exportar reporte" Click="ExportarReporte_Click"
+                                    Width="120" Height="32" Margin="0,0,8,0"
+                                    Background="#17a2b8" Foreground="White"/>
+                            <Button Content="Exportar detalle" Click="ExportarDetalle_Click"
+                                    Width="115" Height="32" Margin="0,0,8,0"
+                                    Background="#17a2b8" Foreground="White"/>
+                            <Button Content="Cerrar corte" Click="CerrarCorte_Click"
+                                    Width="110" Height="32" Margin="0,0,8,0"
+                                    Background="#28a745" Foreground="White"/>
+                            <Button Content="Anular corte" Click="AnularCorte_Click"
+                                    Width="110" Height="32" Margin="0,0,8,0"
+                                    Background="#dc3545" Foreground="White"/>
+                            <Button Content="Refrescar" Click="Refrescar_Click"
+                                    Width="90" Height="32"
+                                    Background="#6c757d" Foreground="White"/>
+                        </StackPanel>
+                    </ScrollViewer>
                 </Grid>
-            </GroupBox>
+            </Border>
 
-            <GroupBox Header="Reporte de deduccion por empleado" Grid.Row="1" Grid.Column="0" Margin="0,10,10,0" Background="White">
-                <Grid Margin="8">
+            <Border Grid.Row="1" Grid.Column="0" Background="White" Padding="12" Margin="0,10,10,0">
+                <Grid>
                     <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
 
+                    <TextBlock Text="Reporte de deducción de planilla" Style="{StaticResource SectionTitle}"/>
+                    <TextBlock Grid.Row="1" Text="Resumen por empleado/asociado para deducción interna." Style="{StaticResource SectionHint}"/>
+
                     <TextBlock x:Name="ReporteInfoTextBlock"
-                               Text="Seleccione un corte para ver el reporte de deduccion."
+                               Grid.Row="2"
+                               Text="Seleccione un corte para ver el reporte de deducción."
                                FontWeight="Bold"
                                Margin="0,0,0,8"/>
 
-                    <DataGrid x:Name="ResumenCorteDataGrid"
-                              Grid.Row="1"
-                              AutoGenerateColumns="False"
-                              IsReadOnly="True"
-                              CanUserAddRows="False"
-                              HeadersVisibility="Column">
+                    <DataGrid x:Name="ResumenCorteDataGrid" Grid.Row="3">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Codigo" Binding="{Binding codigoEmpleado}" Width="90"/>
+                            <DataGridTextColumn Header="Código" Binding="{Binding codigoEmpleado}" Width="90"/>
                             <DataGridTextColumn Header="Empleado / Asociado" Binding="{Binding nombreEmpleado}" Width="*"/>
-                            <DataGridTextColumn Header="Departamento" Binding="{Binding departamento}" Width="115"/>
-                            <DataGridTextColumn Header="Puesto" Binding="{Binding puesto}" Width="105"/>
-                            <DataGridTextColumn Header="Consumos" Binding="{Binding cantidadConsumos}" Width="80"/>
-                            <DataGridTextColumn Header="Total a deducir" Binding="{Binding totalConsumido}" Width="120"/>
+                            <DataGridTextColumn Header="Departamento" Binding="{Binding departamento}" Width="120"/>
+                            <DataGridTextColumn Header="Puesto" Binding="{Binding puesto}" Width="110"/>
+                            <DataGridTextColumn Header="Consumos" Binding="{Binding cantidadConsumos}" Width="85"/>
+                            <DataGridTextColumn Header="Total a deducir" Binding="{Binding totalConsumido}" Width="130"/>
                         </DataGrid.Columns>
                     </DataGrid>
                 </Grid>
-            </GroupBox>
+            </Border>
 
-            <GroupBox Header="Consumos incluidos" Grid.Row="1" Grid.Column="1" Margin="10,10,0,0" Background="White">
-                <DataGrid x:Name="DetalleCorteDataGrid"
-                          AutoGenerateColumns="False"
-                          IsReadOnly="True"
-                          CanUserAddRows="False"
-                          HeadersVisibility="Column"
-                          Margin="8">
-                    <DataGrid.Columns>
-                        <DataGridTextColumn Header="Factura" Binding="{Binding factura}" Width="70"/>
-                        <DataGridTextColumn Header="Fecha" Binding="{Binding fecha}" Width="90"/>
-                        <DataGridTextColumn Header="Empleado" Binding="{Binding empleado}" Width="140"/>
-                        <DataGridTextColumn Header="Producto" Binding="{Binding producto}" Width="*"/>
-                        <DataGridTextColumn Header="Cant." Binding="{Binding cantidad}" Width="60"/>
-                        <DataGridTextColumn Header="Subtotal" Binding="{Binding subtotal}" Width="90"/>
-                    </DataGrid.Columns>
-                </DataGrid>
-            </GroupBox>
+            <Border Grid.Row="1" Grid.Column="1" Background="White" Padding="12" Margin="10,10,0,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Consumos incluidos" Style="{StaticResource SectionTitle}"/>
+                    <TextBlock Grid.Row="1" Text="Detalle de productos consumidos dentro del corte seleccionado." Style="{StaticResource SectionHint}"/>
+
+                    <DataGrid x:Name="DetalleCorteDataGrid" Grid.Row="2">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Factura" Binding="{Binding factura}" Width="75"/>
+                            <DataGridTextColumn Header="Fecha" Binding="{Binding fecha}" Width="100"/>
+                            <DataGridTextColumn Header="Empleado / Asociado" Binding="{Binding empleado}" Width="150"/>
+                            <DataGridTextColumn Header="Producto" Binding="{Binding producto}" Width="*"/>
+                            <DataGridTextColumn Header="Cant." Binding="{Binding cantidad}" Width="65"/>
+                            <DataGridTextColumn Header="Subtotal" Binding="{Binding subtotal}" Width="100"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
         </Grid>
 
         <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">

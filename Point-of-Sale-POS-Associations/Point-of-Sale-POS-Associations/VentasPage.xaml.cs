@@ -1,4 +1,5 @@
 ﻿using PulperiaPOS.DataAccess;
+using PulperiaPOS.ApiClients;
 using PulperiaPOS.Views;
 using System;
 using System.Collections.Generic;
@@ -6,6 +7,8 @@ using System.Data.SqlClient;
 
 using System.Drawing.Printing;
 using System.Linq;
+using System.Net.Http;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -19,6 +22,11 @@ namespace PulperiaPOS
     public partial class VentasPage : Window
     {
         private List<ProductoVenta> productosEnVenta = new();
+        private static bool PermitirSqlFallback =>
+            string.Equals(
+                Environment.GetEnvironmentVariable("POS_WPF_ALLOW_SQL_FALLBACK"),
+                "true",
+                StringComparison.OrdinalIgnoreCase);
 
         public VentasPage()
         {
@@ -29,48 +37,115 @@ namespace PulperiaPOS
 
 
         }
-        private void CargarClientes()
+        private async void CargarClientes()
         {
             ClienteComboBox.Items.Clear();
 
             try
             {
-                using var connection = DBConnection.GetConnection();
-                string query = @"
-                    SELECT
-                        idCliente,
-                        nombre,
-                        codigo_empleado,
-                        departamento
-                    FROM cliente
-                    WHERE estado_empleado = N'Activo'
-                    ORDER BY nombre";
-                using var command = new SqlCommand(query, connection);
-                using var reader = command.ExecuteReader();
+                var api = new ClientesApiClient();
+                var result = await api.GetActivosAsync();
 
-                while (reader.Read())
+                if (result?.Success != true || result.Data == null)
                 {
-                    string nombre = reader["nombre"].ToString() ?? "";
-                    string codigo = reader["codigo_empleado"]?.ToString() ?? "";
-                    string departamento = reader["departamento"]?.ToString() ?? "";
-                    int id = Convert.ToInt32(reader["idCliente"]);
-                    string etiqueta = string.IsNullOrWhiteSpace(codigo) ? nombre : $"{codigo} - {nombre}";
-                    if (!string.IsNullOrWhiteSpace(departamento))
-                        etiqueta += $" ({departamento})";
-
-                    ClienteComboBox.Items.Add(new ComboBoxItem
-                    {
-                        Content = etiqueta,
-                        Tag = id
-                    });
+                MessageBox.Show(
+                    result?.Message ?? "No se pudieron cargar los empleados/asociados desde la API.",
+                    "Empleados/asociados",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                    IntentarCargarClientesDesdeSql("La API respondió sin datos válidos.");
+                    return;
                 }
+
+                foreach (var cliente in result.Data)
+                    AgregarClienteComboBox(cliente.IdCliente, cliente.Nombre, cliente.CodigoEmpleado, cliente.Departamento);
 
                 ClienteComboBox.SelectedIndex = -1;
             }
+            catch (HttpRequestException ex)
+            {
+                IntentarCargarClientesDesdeSql("No se pudo conectar con POS.Api para cargar empleados/asociados.\n\nDetalle: " + ex.Message);
+            }
+            catch (TaskCanceledException ex)
+            {
+                IntentarCargarClientesDesdeSql("La API tardó demasiado en responder al cargar empleados/asociados.\n\nDetalle: " + ex.Message);
+            }
+            catch (ApiAuthenticationException ex)
+            {
+                MessageBox.Show(
+                    ex.Message,
+                    "Sesión no válida",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error al cargar los empleados/asociados: {ex.Message}");
+                MessageBox.Show("Error al cargar los empleados/asociados: " + ex.Message);
             }
+        }
+
+        private void IntentarCargarClientesDesdeSql(string mensaje)
+        {
+            if (!PermitirSqlFallback)
+            {
+                MessageBox.Show(
+                    mensaje + "\n\nEl respaldo SQL directo está deshabilitado. Inicie POS.Api y vuelva a intentarlo.",
+                    "API requerida",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+                return;
+            }
+
+            MessageBox.Show(
+                mensaje + "\n\nSe usará respaldo SQL temporal porque POS_WPF_ALLOW_SQL_FALLBACK=true.",
+                "Fallback SQL de desarrollo",
+                MessageBoxButton.OK,
+                MessageBoxImage.Warning);
+            CargarClientesDesdeSql();
+        }
+
+        // LEGACY/FALLBACK: solo desarrollo con POS_WPF_ALLOW_SQL_FALLBACK=true.
+        private void CargarClientesDesdeSql()
+        {
+            ValidarSqlFallbackPermitido();
+            ClienteComboBox.Items.Clear();
+
+            using var connection = DBConnection.GetConnection();
+            string query = @"
+                SELECT
+                    idCliente,
+                    nombre,
+                    codigo_empleado,
+                    departamento
+                FROM cliente
+                WHERE estado_empleado = N'Activo'
+                ORDER BY nombre";
+            using var command = new SqlCommand(query, connection);
+            using var reader = command.ExecuteReader();
+
+            while (reader.Read())
+            {
+                string nombre = reader["nombre"].ToString() ?? "";
+                string codigo = reader["codigo_empleado"]?.ToString() ?? "";
+                string departamento = reader["departamento"]?.ToString() ?? "";
+                int id = Convert.ToInt32(reader["idCliente"]);
+                AgregarClienteComboBox(id, nombre, codigo, departamento);
+            }
+
+            ClienteComboBox.SelectedIndex = -1;
+        }
+
+        private void AgregarClienteComboBox(int id, string nombre, string? codigo, string? departamento)
+        {
+            string etiqueta = string.IsNullOrWhiteSpace(codigo) ? nombre : $"{codigo} - {nombre}";
+            if (!string.IsNullOrWhiteSpace(departamento))
+                etiqueta += $" ({departamento})";
+
+            ClienteComboBox.Items.Add(new ComboBoxItem
+            {
+                Content = etiqueta,
+                Tag = id
+            });
         }
 
         private void CargarMetodoPago()
@@ -91,138 +166,161 @@ namespace PulperiaPOS
 
         private void VentasPage_Loaded(object sender, RoutedEventArgs e)
         {
-            BuscarProductoTextBox.Focus(); // Coloca el foco en el textbox al abrir
+            ClienteComboBox.Focus();
         }
 
-        private void AgregarProductoPorCodigo()
+        private async void AgregarProductoPorCodigo()
+        {
+            await BuscarYAgregarProductoAsync(combinarProductoExistente: true);
+        }
+
+
+
+        private async void AgregarProducto_Click(object sender, RoutedEventArgs e)
+        {
+            await BuscarYAgregarProductoAsync(combinarProductoExistente: false);
+        }
+
+        private async Task BuscarYAgregarProductoAsync(bool combinarProductoExistente)
         {
             string textoBusqueda = BuscarProductoTextBox.Text.Trim();
 
             if (string.IsNullOrEmpty(textoBusqueda))
             {
-                MessageBox.Show("Por favor ingrese un nombre o código de producto.");
+                MessageBox.Show("Ingrese un código o nombre de producto para agregarlo al consumo.");
                 return;
             }
 
             try
             {
-                using var connection = DBConnection.GetConnection();
-                string query = "SELECT idProducto, nombre, precio, stock FROM inventario WHERE idProducto = @busqueda OR nombre LIKE @busquedaNombre";
-                using var command = new SqlCommand(query, connection);
-                command.Parameters.AddWithValue("@busqueda", textoBusqueda);
-                command.Parameters.AddWithValue("@busquedaNombre", $"%{textoBusqueda}%");
+                var api = new InventarioApiClient();
+                var result = await api.BuscarAsync(textoBusqueda);
 
-                using var reader = command.ExecuteReader();
-                if (reader.Read())
+                if (result?.Success != true || result.Data == null)
                 {
-                    int stock = Convert.ToInt32(reader["stock"]);
-                    if (stock <= 0)
-                    {
-                        MessageBox.Show("El producto no tiene stock disponible.");
-                        return;
-                    }
-
-                    string idProducto = reader["idProducto"].ToString();
-
-                    var productoExistente = productosEnVenta.FirstOrDefault(p => p.IdProducto == idProducto);
-                    if (productoExistente != null)
-                    {
-                        if (productoExistente.Cantidad + 1 > stock)
-                        {
-                            MessageBox.Show("No hay suficiente stock disponible para agregar otra unidad.");
-                            return;
-                        }
-
-                        productoExistente.Cantidad += 1;
-                    }
-                    else
-                    {
-                        double precio = reader["precio"] is decimal dec ? Convert.ToDouble(dec) : Convert.ToDouble(reader["precio"]);
-
-                        var producto = new ProductoVenta
-                        {
-                            IdProducto = idProducto,
-                            Nombre = reader["nombre"].ToString(),
-                            PrecioUnitario = precio,
-                            Cantidad = 1,
-                            StockDisponible = stock
-                        };
-
-                        productosEnVenta.Add(producto);
-                    }
-
-                    ActualizarDataGrid();
-                    ActualizarTotal();
-                    BuscarProductoTextBox.Clear();
-                    BuscarProductoTextBox.Focus();
+                    MessageBox.Show(
+                        result?.Message ?? "No se pudo buscar el producto desde la API.",
+                        "Productos",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                    IntentarBuscarProductoDesdeSql(textoBusqueda, combinarProductoExistente, "La API respondió sin datos válidos para la búsqueda.");
+                    return;
                 }
-                else
+
+                var producto = result.Data
+                    .FirstOrDefault(p => string.Equals(p.IdProducto, textoBusqueda, StringComparison.OrdinalIgnoreCase))
+                    ?? result.Data.FirstOrDefault();
+
+                if (producto == null)
                 {
-                    MessageBox.Show("Producto no encontrado.");
+                    MessageBox.Show("No se encontró un producto con ese código o nombre.");
+                    return;
                 }
+
+                AgregarProductoAlCarrito(producto.IdProducto, producto.Nombre, Convert.ToDouble(producto.Precio), producto.Stock, combinarProductoExistente);
+            }
+            catch (HttpRequestException ex)
+            {
+                IntentarBuscarProductoDesdeSql(textoBusqueda, combinarProductoExistente, "No se pudo conectar con POS.Api para buscar productos.\n\nDetalle: " + ex.Message);
+            }
+            catch (TaskCanceledException ex)
+            {
+                IntentarBuscarProductoDesdeSql(textoBusqueda, combinarProductoExistente, "La API tardó demasiado en responder al buscar productos.\n\nDetalle: " + ex.Message);
+            }
+            catch (ApiAuthenticationException ex)
+            {
+                MessageBox.Show(
+                    ex.Message,
+                    "Sesión no válida",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error al buscar el producto: {ex.Message}\n{ex.StackTrace}");
+                MessageBox.Show("No se pudo buscar el producto. Verifique los datos e intente nuevamente.\n\nDetalle: " + ex.Message);
             }
         }
 
-
-
-        private void AgregarProducto_Click(object sender, RoutedEventArgs e)
+        private void IntentarBuscarProductoDesdeSql(string textoBusqueda, bool combinarProductoExistente, string mensaje)
         {
-            string textoBusqueda = BuscarProductoTextBox.Text.Trim();
-
-            if (string.IsNullOrEmpty(textoBusqueda))
+            if (!PermitirSqlFallback)
             {
-                MessageBox.Show("Por favor ingrese un nombre o código de producto.");
+                MessageBox.Show(
+                    mensaje + "\n\nEl respaldo SQL directo está deshabilitado. Inicie POS.Api y vuelva a intentarlo.",
+                    "API requerida",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
                 return;
             }
 
-            try
+            MessageBox.Show(
+                mensaje + "\n\nSe usará respaldo SQL temporal porque POS_WPF_ALLOW_SQL_FALLBACK=true.",
+                "Fallback SQL de desarrollo",
+                MessageBoxButton.OK,
+                MessageBoxImage.Warning);
+            BuscarProductoDesdeSql(textoBusqueda, combinarProductoExistente);
+        }
+
+        // LEGACY/FALLBACK: solo desarrollo con POS_WPF_ALLOW_SQL_FALLBACK=true.
+        private void BuscarProductoDesdeSql(string textoBusqueda, bool combinarProductoExistente)
+        {
+            ValidarSqlFallbackPermitido();
+            using var connection = DBConnection.GetConnection();
+            string query = "SELECT idProducto, nombre, precio, stock FROM inventario WHERE idProducto = @busqueda OR nombre LIKE @busquedaNombre";
+            using var command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@busqueda", textoBusqueda);
+            command.Parameters.AddWithValue("@busquedaNombre", $"%{textoBusqueda}%");
+
+            using var reader = command.ExecuteReader();
+            if (reader.Read())
             {
-                using var connection = DBConnection.GetConnection();
-                string query = "SELECT idProducto, nombre, precio, stock FROM inventario WHERE idProducto = @busqueda OR nombre LIKE @busquedaNombre";
-                using var command = new SqlCommand(query, connection);
-                command.Parameters.AddWithValue("@busqueda", textoBusqueda);
-                command.Parameters.AddWithValue("@busquedaNombre", $"%{textoBusqueda}%");
-
-                using var reader = command.ExecuteReader();
-                if (reader.Read())
-                {
-                    int stock = Convert.ToInt32(reader["stock"]);
-                    if (stock <= 0)
-                    {
-                        MessageBox.Show("El producto no tiene stock disponible.");
-                        return;
-                    }
-
-                    double precio = reader["precio"] is decimal dec ? Convert.ToDouble(dec) : Convert.ToDouble(reader["precio"]);
-
-                    var producto = new ProductoVenta
-                    {
-                        IdProducto = reader["idProducto"].ToString(),
-                        Nombre = reader["nombre"].ToString(),
-                        PrecioUnitario = precio,
-                        Cantidad = 1,
-                        StockDisponible = stock
-                    };
-
-                    productosEnVenta.Add(producto);
-                    ActualizarDataGrid();
-                    ActualizarTotal();
-                    BuscarProductoTextBox.Clear();
-                    BuscarProductoTextBox.Focus();
-                }
-                else
-                {
-                    MessageBox.Show("Producto no encontrado.");
-                }
+                string idProducto = reader["idProducto"].ToString() ?? "";
+                string nombre = reader["nombre"].ToString() ?? "";
+                double precio = reader["precio"] is decimal dec ? Convert.ToDouble(dec) : Convert.ToDouble(reader["precio"]);
+                int stock = Convert.ToInt32(reader["stock"]);
+                AgregarProductoAlCarrito(idProducto, nombre, precio, stock, combinarProductoExistente);
             }
-            catch (Exception ex)
+            else
             {
-                MessageBox.Show($"Error al buscar el producto: {ex.Message}\n{ex.StackTrace}");
+                MessageBox.Show("No se encontró un producto con ese código o nombre.");
             }
+        }
+
+        private void AgregarProductoAlCarrito(string idProducto, string nombre, double precio, int stock, bool combinarProductoExistente)
+        {
+            if (stock <= 0)
+            {
+                MessageBox.Show("No hay stock suficiente para este producto.");
+                return;
+            }
+
+            var productoExistente = productosEnVenta.FirstOrDefault(p => p.IdProducto == idProducto);
+            if (combinarProductoExistente && productoExistente != null)
+            {
+                if (productoExistente.Cantidad + 1 > stock)
+                {
+                    MessageBox.Show("No hay stock suficiente para agregar otra unidad de este producto.");
+                    return;
+                }
+
+                productoExistente.Cantidad += 1;
+            }
+            else
+            {
+                productosEnVenta.Add(new ProductoVenta
+                {
+                    IdProducto = idProducto,
+                    Nombre = nombre,
+                    PrecioUnitario = precio,
+                    Cantidad = 1,
+                    StockDisponible = stock
+                });
+            }
+
+            ActualizarDataGrid();
+            ActualizarTotal();
+            BuscarProductoTextBox.Clear();
+            BuscarProductoTextBox.Focus();
         }
 
 
@@ -257,100 +355,118 @@ namespace PulperiaPOS
             TotalVentaTextBlock.Text = $"₡{total:N2}";
         }
 
-        private void Pagar_Click(object sender, RoutedEventArgs e)
+        private async void Pagar_Click(object sender, RoutedEventArgs e)
         {
             if (!ValidarVenta()) return;
+
+            if (string.IsNullOrWhiteSpace(ApiTokenStore.AccessToken))
+            {
+                MessageBox.Show(
+                    "No hay una sesión API activa. Inicie sesión nuevamente antes de registrar consumos.",
+                    "Sesión no válida",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+                return;
+            }
 
             string empleadoSeleccionado = (ClienteComboBox.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "";
             const string metodoPagoSeleccionado = "Consumo Interno";
             double totalVenta = productosEnVenta.Sum(p => p.Subtotal);
 
-            string numeroVoucher = "";
-            string numeroComprobante = "";
-            double montoPagado = 0;
-            double vuelto = 0;
-
             if (MessageBox.Show($"¿Desea registrar este consumo interno por ₡{totalVenta:N2}?", "Confirmar consumo", MessageBoxButton.YesNo) != MessageBoxResult.Yes)
                 return;
 
+            if (sender is Button boton)
+                boton.IsEnabled = false;
+
             try
             {
-                using (var connection = DBConnection.GetConnection())
+                int idCliente = ObtenerIdClienteSeleccionado();
+                var solicitud = new VentaApiRequest(
+                    ClienteId: idCliente,
+                    MetodoPago: metodoPagoSeleccionado,
+                    NumeroVoucher: string.Empty,
+                    NumeroComprobante: string.Empty,
+                    MontoPagado: 0,
+                    Items: productosEnVenta
+                        .Select(p => new VentaItemApiRequest(p.IdProducto, p.Cantidad))
+                        .ToList());
+
+                var api = new VentasApiClient();
+                var resultado = await api.CrearAsync(solicitud);
+
+                if (resultado?.Success != true || resultado.Data == null)
                 {
-                    if (connection.State != System.Data.ConnectionState.Open)
-                        throw new Exception("La conexión no está abierta.");
-
-                    using (var transaction = connection.BeginTransaction())
-                    {
-                        int idCliente = ObtenerIdCliente(connection, empleadoSeleccionado);
-                        int idUsuario = ObtenerIdUsuarioActual();
-
-                        string insertVentaQuery = @"
-                    INSERT INTO ventas 
-                    (cliente_id, total, fecha, hora, usuario_id, metodo_pago, numero_voucher, numero_comprobante, monto_pagado, vuelto)
-                    VALUES 
-                    (@cliente_id, @total, @fecha, @hora, @usuario_id, @metodo_pago, @numero_voucher, @numero_comprobante, @monto_pagado, @vuelto);
-                    SELECT SCOPE_IDENTITY();";
-
-                        long facturaGenerada;
-                        using (var cmdVenta = new SqlCommand(insertVentaQuery, connection, transaction))
-                        {
-                            cmdVenta.Parameters.AddWithValue("@cliente_id", idCliente);
-                            cmdVenta.Parameters.AddWithValue("@total", totalVenta);
-                            cmdVenta.Parameters.AddWithValue("@fecha", DateTime.Now.ToString("yyyy-MM-dd"));
-                            cmdVenta.Parameters.AddWithValue("@hora", DateTime.Now.ToString("HH:mm:ss"));
-                            cmdVenta.Parameters.AddWithValue("@usuario_id", idUsuario);
-                            cmdVenta.Parameters.AddWithValue("@metodo_pago", metodoPagoSeleccionado);
-                            cmdVenta.Parameters.AddWithValue("@numero_voucher", numeroVoucher);
-                            cmdVenta.Parameters.AddWithValue("@numero_comprobante", numeroComprobante);
-                            cmdVenta.Parameters.AddWithValue("@monto_pagado", montoPagado);
-                            cmdVenta.Parameters.AddWithValue("@vuelto", vuelto);
-
-                            object result = cmdVenta.ExecuteScalar();
-                            if (result == null || result == DBNull.Value)
-                                throw new Exception("No se pudo obtener el ID de la venta recién insertada.");
-
-                            facturaGenerada = Convert.ToInt64(result);
-                        }
-
-                        foreach (var producto in productosEnVenta)
-                        {
-                            InsertarDetalleVenta(connection, facturaGenerada, producto, transaction);
-                            ActualizarStockProducto(connection, producto, transaction);
-                        }
-
-                        transaction.Commit();
-
-                        if (ImprimirReciboCheckBox != null && ImprimirReciboCheckBox.IsChecked == true)
-                        {
-                            var lineas = productosEnVenta
-                                .Select(p => $"{p.Nombre} x{p.Cantidad} @ ₡{p.PrecioUnitario:N2} = ₡{p.Subtotal:N2}")
-                                .ToList();
-                            string totalTexto = $"₡{totalVenta:N2}";
-                            string fechaHora = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss");
-                            string printerName = new PrinterSettings().PrinterName;
-                            string numeroFacturaTexto = facturaGenerada.ToString();
-                            string nombreCajero = UserSession.NombreUsuario ?? "Desconocido";
-
-                            RawPrinterHelper.ImprimirComprobanteConsumoInterno(
-                                printerName,
-                                lineas,
-                                totalTexto,
-                                fechaHora,
-                                numeroFacturaTexto,
-                                empleadoSeleccionado,
-                                nombreCajero
-                            );
-                        }
-                    }
+                    MessageBox.Show(
+                        resultado?.Message ?? "La API no pudo registrar el consumo interno.",
+                        "Registro de consumo",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Error);
+                    return;
                 }
 
-                MessageBox.Show("Consumo interno registrado correctamente.");
-                
+                if (ImprimirReciboCheckBox != null && ImprimirReciboCheckBox.IsChecked == true)
+                {
+                    var lineas = productosEnVenta
+                        .Select(p => $"{p.Nombre} x{p.Cantidad} @ ₡{p.PrecioUnitario:N2} = ₡{p.Subtotal:N2}")
+                        .ToList();
+                    string totalTexto = $"₡{resultado.Data.Total:N2}";
+                    string fechaHora = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss");
+                    string printerName = new PrinterSettings().PrinterName;
+                    string numeroFacturaTexto = resultado.Data.Factura.ToString();
+                    string nombreCajero = UserSession.NombreUsuario ?? "Desconocido";
+
+                    RawPrinterHelper.ImprimirComprobanteConsumoInterno(
+                        printerName,
+                        lineas,
+                        totalTexto,
+                        fechaHora,
+                        numeroFacturaTexto,
+                        empleadoSeleccionado,
+                        nombreCajero
+                    );
+                }
+
+                productosEnVenta.Clear();
+                ActualizarDataGrid();
+                ActualizarTotal();
+                BuscarProductoTextBox.Clear();
+                BuscarProductoTextBox.Focus();
+
+                MessageBox.Show($"El consumo fue registrado correctamente. Factura: {resultado.Data.Factura}");
+            }
+            catch (HttpRequestException ex)
+            {
+                MessageBox.Show(
+                    "No se pudo conectar con POS.Api para registrar el consumo interno. Verifique que la API esté disponible.\n\nDetalle: " + ex.Message,
+                    "API no disponible",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+            catch (TaskCanceledException ex)
+            {
+                MessageBox.Show(
+                    "La API tardó demasiado en responder al registrar el consumo interno.\n\nDetalle: " + ex.Message,
+                    "API no disponible",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+            catch (ApiAuthenticationException ex)
+            {
+                MessageBox.Show(
+                    ex.Message + "\n\nInicie sesión nuevamente y vuelva a intentar el registro.",
+                    "Sesión no válida",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Error al registrar el consumo interno: " + ex.Message);
+            }
+            finally
+            {
+                if (sender is Button botonFinal)
+                    botonFinal.IsEnabled = true;
             }
         }
 
@@ -359,19 +475,20 @@ namespace PulperiaPOS
         {
             if (productosEnVenta.Count == 0)
             {
-                MessageBox.Show("No hay productos para registrar.");
+                MessageBox.Show("Agregue al menos un producto antes de registrar el consumo.");
                 return false;
             }
 
             if (ClienteComboBox.SelectedItem is not ComboBoxItem item || item.Tag == null)
             {
-                MessageBox.Show("Debe seleccionar un empleado/asociado antes de registrar el consumo.");
+                MessageBox.Show("Seleccione un empleado/asociado activo antes de registrar el consumo.");
                 return false;
             }
 
             return true;
         }
 
+        [Obsolete("LEGACY: la API registra DetalleVenta dentro de la transacción. No usar en el flujo principal.", false)]
         private void InsertarDetalleVenta(SqlConnection connection, long facturaGenerada, ProductoVenta producto, SqlTransaction transaction)
         {
             string insertDetalleQuery = @"
@@ -385,6 +502,7 @@ namespace PulperiaPOS
             cmdDetalle.ExecuteNonQuery();
         }
 
+        [Obsolete("LEGACY: la API rebaja stock/vendido dentro de la transacción. No usar en el flujo principal.", false)]
         private void ActualizarStockProducto(SqlConnection connection, ProductoVenta producto, SqlTransaction transaction)
         {
             string updateStockQuery = @"
@@ -397,6 +515,7 @@ namespace PulperiaPOS
             cmdStock.ExecuteNonQuery();
         }
 
+        [Obsolete("LEGACY: la API debe actualizar saldo cuando aplique. No usar en el flujo principal.", false)]
         private void DescontarSaldoCliente(SqlConnection connection, int clienteId, double monto, SqlTransaction transaction)
         {
             string updateSaldoQuery = @"
@@ -410,12 +529,21 @@ namespace PulperiaPOS
             command.ExecuteNonQuery();
         }
 
+        [Obsolete("LEGACY: se mantiene por compatibilidad, el flujo API usa el Tag del ComboBox.", false)]
         private int ObtenerIdCliente(SqlConnection connection, string clienteSeleccionado)
         {
             if (ClienteComboBox.SelectedItem is ComboBoxItem item && item.Tag != null)
             {
                 return Convert.ToInt32(item.Tag);
             }
+
+            throw new Exception("No se pudo obtener el ID del empleado/asociado.");
+        }
+
+        private int ObtenerIdClienteSeleccionado()
+        {
+            if (ClienteComboBox.SelectedItem is ComboBoxItem item && item.Tag != null)
+                return Convert.ToInt32(item.Tag);
 
             throw new Exception("No se pudo obtener el ID del empleado/asociado.");
         }
@@ -439,8 +567,10 @@ namespace PulperiaPOS
 
 
 
+        [Obsolete("LEGACY: acceso SQL directo no usado por el flujo API-first de consumos.", false)]
         private double ObtenerSaldoCliente(int clienteId)
         {
+            ValidarSqlFallbackPermitido();
             using var connection = DBConnection.GetConnection();
             string query = "SELECT saldo FROM cliente WHERE idCliente = @id";
             using var command = new SqlCommand(query, connection);
@@ -478,8 +608,10 @@ namespace PulperiaPOS
         }
 
 
+        [Obsolete("LEGACY: acceso SQL directo no usado por el flujo API-first de consumos.", false)]
         private void ActualizarSaldoCliente(int clienteId, double nuevoSaldo)
         {
+            ValidarSqlFallbackPermitido();
             using var connection = DBConnection.GetConnection();
             string query = "UPDATE cliente SET saldo = @nuevoSaldo WHERE idCliente = @id";
             using var command = new SqlCommand(query, connection);
@@ -492,6 +624,12 @@ namespace PulperiaPOS
         {
             SaldoClienteTextBlock.Text = "₡0.00";
             SaldoRestanteTextBlock.Text = "₡0.00";
+        }
+
+        private static void ValidarSqlFallbackPermitido()
+        {
+            if (!PermitirSqlFallback)
+                throw new InvalidOperationException("El acceso SQL directo desde VentasPage está deshabilitado. Use POS.Api o habilite POS_WPF_ALLOW_SQL_FALLBACK=true solo en desarrollo.");
         }
 
         

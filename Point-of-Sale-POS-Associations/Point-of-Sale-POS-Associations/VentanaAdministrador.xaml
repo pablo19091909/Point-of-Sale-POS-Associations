@@ -40,9 +40,10 @@
             <!-- MENÚ DE OPCIONES -->
             <ScrollViewer Grid.Column="0" Margin="20" VerticalScrollBarVisibility="Auto">
             <StackPanel Grid.Column="0" Margin="20" VerticalAlignment="Top">
-                <Button Content="Inventario" Click="BtnVerInventario_Click" Margin="0,10" FontSize="16" Height="60"/>
                 <Button Content="Empleados / Asociados" Click="BtnClientes_Click" Margin="0,10" FontSize="16" Height="60"/>
-                <Button Content="Ventas" Click="BtnVentasPage_Click" Margin="0,10" FontSize="16" Height="60"/>
+                <Button Content="Inventario" Click="BtnVerInventario_Click" Margin="0,10" FontSize="16" Height="60"/>
+                <Button Content="Consumos Internos" Click="BtnVentasPage_Click" Margin="0,10" FontSize="16" Height="60"/>
+                <Button Content="Gestión de Consumos" Click="BtnGestionConsumos_Click" Margin="0,10" FontSize="16" Height="60"/>
                 <Button Content="Cortes de Consumo" Click="BtnCortesConsumo_Click" Margin="0,10" FontSize="16" Height="60"/>
                 <Button Content="Donaciones" Click="BtnDonacionesPage_Click" Margin="0,10" FontSize="16" Height="60" Visibility="Collapsed"/>
                 <Button Content="Cierre Caja" Click="BtnCierreCajaPage_Click" Margin="0,10" FontSize="16" Height="60" Visibility="Collapsed"/>

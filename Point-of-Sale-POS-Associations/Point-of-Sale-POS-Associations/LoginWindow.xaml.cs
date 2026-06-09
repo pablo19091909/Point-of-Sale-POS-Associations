@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -12,6 +13,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using PulperiaPOS.ApiClients;
 using PulperiaPOS.DataAccess;
 
 namespace PulperiaPOS
@@ -24,41 +26,116 @@ namespace PulperiaPOS
         public LoginWindow()
         {
             InitializeComponent();
-         
-           
-
         }
-        private void BtnIngresar_Click(object sender, RoutedEventArgs e)
+
+        private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            string usuario = txtUsuario.Text;
+            txtUsuario.Focus();
+        }
+
+        private void TxtContrasena_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter)
+            {
+                BtnIngresar_Click(sender, e);
+                e.Handled = true;
+            }
+        }
+
+        private async void BtnIngresar_Click(object sender, RoutedEventArgs e)
+        {
+            string usuario = txtUsuario.Text.Trim();
             string contrasena = txtContrasena.Password;
 
-            var (id, rol, nombre) = ObtenerDatosUsuario(usuario, contrasena);
+            if (string.IsNullOrWhiteSpace(usuario) || string.IsNullOrWhiteSpace(contrasena))
+            {
+                MessageBox.Show("Ingrese usuario y contraseña para continuar.", "Datos requeridos", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
 
-            // Guardar en sesión
-            UserSession.IdUsuario = id;
-            UserSession.NombreUsuario = nombre;
-            UserSession.RolUsuario = rol;
+            if (sender is Button boton)
+                boton.IsEnabled = false;
 
+            try
+            {
+                var authClient = new AuthApiClient();
+                var result = await authClient.LoginAsync(usuario, contrasena);
+
+                if (result?.Success != true || result.Data == null)
+                {
+                    MessageBox.Show(
+                        result?.Message ?? "Usuario o contraseña incorrectos. Verifique los datos e intente nuevamente.",
+                        "Inicio de sesión",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Error);
+                    return;
+                }
+
+                UserSession.IdUsuario = result.Data.IdUsuario;
+                UserSession.NombreUsuario = result.Data.Nombre;
+                UserSession.RolUsuario = result.Data.Rol;
+
+                AbrirVentanaSegunRol(result.Data.Rol, result.Data.Nombre);
+            }
+            catch (HttpRequestException ex)
+            {
+                ApiSession.Clear();
+                MessageBox.Show(
+                    "No se pudo conectar con POS.Api. Verifique que la API esté abierta y que POS_API_BASE_URL apunte a la URL correcta.\n\nDetalle: " + ex.Message,
+                    "API no disponible",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+            catch (TaskCanceledException ex)
+            {
+                ApiSession.Clear();
+                MessageBox.Show(
+                    "La API tardó demasiado en responder. Verifique la conexión e intente nuevamente.\n\nDetalle: " + ex.Message,
+                    "API no disponible",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+            catch (Exception ex)
+            {
+                ApiSession.Clear();
+                MessageBox.Show(
+                    "No se pudo iniciar sesión desde la API.\n\nDetalle: " + ex.Message,
+                    "Inicio de sesión",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+            finally
+            {
+                if (sender is Button botonFinal)
+                    botonFinal.IsEnabled = true;
+            }
+        }
+
+        private void AbrirVentanaSegunRol(string rol, string nombre)
+        {
             if (rol == "Administrador")
             {
                 var ventanaAdmin = new VentanaAdministrador(nombre);
                 ventanaAdmin.Show();
-                this.Close();
+                Close();
             }
             else if (rol == "Anfitrion")
             {
                 var ventanaAnfitrion = new VentanaAnfitrion(nombre);
                 ventanaAnfitrion.Show();
-                this.Close();
+                Close();
             }
             else
             {
-                MessageBox.Show("Usuario o contraseña incorrectos", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                ApiSession.Clear();
+                UserSession.IdUsuario = 0;
+                UserSession.NombreUsuario = string.Empty;
+                UserSession.RolUsuario = string.Empty;
+                MessageBox.Show("El usuario no tiene un rol válido para ingresar al sistema.", "Inicio de sesión", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
-
+        // Fallback SQL legado conservado temporalmente para desarrollo; el flujo principal usa POS.Api.
         private (int id, string rol, string nombre) ObtenerDatosUsuario(string usuario, string contrasena)
         {
             try
@@ -86,7 +163,7 @@ namespace PulperiaPOS
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error al verificar las credenciales: " + ex.Message);
+                MessageBox.Show("No se pudo verificar el acceso. Revise la conexión e intente nuevamente.\n\nDetalle: " + ex.Message);
                 return (0, string.Empty, string.Empty);
             }
         }
