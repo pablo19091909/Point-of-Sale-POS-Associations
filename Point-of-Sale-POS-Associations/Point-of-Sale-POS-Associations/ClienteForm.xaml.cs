@@ -79,11 +79,7 @@ namespace PulperiaPOS
                 return;
             }
 
-            if (!double.TryParse(txtSaldo.Text, out double saldo) || saldo < 0)
-            {
-                MessageBox.Show("Por favor ingrese un saldo legado valido (mayor o igual a 0).");
-                return;
-            }
+            double saldo = ObtenerSaldoLegadoSeguro();
 
             decimal? limiteConsumo = null;
             if (!string.IsNullOrWhiteSpace(txtLimiteConsumo.Text))
@@ -200,6 +196,14 @@ namespace PulperiaPOS
             cmd.Parameters.AddWithValue("@fecha_ingreso", fechaIngreso.HasValue ? fechaIngreso.Value.Date : DBNull.Value);
             cmd.Parameters.AddWithValue("@observaciones", string.IsNullOrWhiteSpace(observaciones) ? DBNull.Value : observaciones);
             cmd.Parameters.AddWithValue("@limite_consumo", limiteConsumo.HasValue ? limiteConsumo.Value : DBNull.Value);
+        }
+
+        private double ObtenerSaldoLegadoSeguro()
+        {
+            if (double.TryParse(txtSaldo.Text, out double saldo) && saldo >= 0)
+                return saldo;
+
+            return esEdicion ? clienteActual?.saldo ?? 0 : 0;
         }
 
         private string ObtenerEstadoSeleccionado()

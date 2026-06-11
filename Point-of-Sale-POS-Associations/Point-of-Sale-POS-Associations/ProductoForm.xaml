@@ -7,7 +7,7 @@
         mc:Ignorable="d"
         Title="Producto"
         Icon="{DynamicResource AppIcon}"
-        Background="#FF144734"
+        Background="{StaticResource MercoricaBackgroundBrush}"
         WindowStartupLocation="CenterScreen"
         WindowState="Maximized">
 
@@ -21,70 +21,75 @@
         <!-- Botón Volver -->
         <Button Content="Volver"
                 Click="BtnCancelar_Click"
-                Background="#fd7e14" Foreground="White"
+                Style="{StaticResource WarningButton}"
                 HorizontalAlignment="Left"
                 Margin="0,0,0,10"
                 Width="90"
                 Grid.Row="0"/>
 
         <!-- Formulario -->
-        <StackPanel Grid.Row="1" VerticalAlignment="Top" Width="400" HorizontalAlignment="Center">
-            <TextBlock Text="Código de Barras (ID):" Foreground="White" Margin="0,10,0,5"/>
-            <TextBox x:Name="txtProductoID"/>
+        <Border Grid.Row="1" Style="{StaticResource CardContainer}" Width="460" HorizontalAlignment="Center" VerticalAlignment="Top">
+        <StackPanel>
+            <TextBlock Text="Producto" Style="{StaticResource PageTitle}"/>
+            <TextBlock Text="Defina costo, margen, precio final, stock y vendidos." Style="{StaticResource PageSubtitle}"/>
 
-            <TextBlock Text="Nombre:" Foreground="White" Margin="0,10,0,5"/>
-            <TextBox x:Name="txtNombre"/>
+            <TextBlock Text="Código de Barras (ID):" Style="{StaticResource FormLabel}"/>
+            <TextBox x:Name="txtProductoID" Style="{StaticResource FormTextBox}"/>
 
-            <TextBlock Text="Proveedor:" Foreground="White" Margin="0,10,0,5"/>
-            <TextBox x:Name="txtProveedor"/>
+            <TextBlock Text="Nombre:" Style="{StaticResource FormLabel}"/>
+            <TextBox x:Name="txtNombre" Style="{StaticResource FormTextBox}"/>
 
-            <TextBlock Text="Costo:" Foreground="White" Margin="0,10,0,5"/>
-            <TextBox x:Name="txtCosto" TextChanged="txtCosto_TextChanged"/>
+            <TextBlock Text="Proveedor:" Style="{StaticResource FormLabel}"/>
+            <TextBox x:Name="txtProveedor" Style="{StaticResource FormTextBox}"/>
 
-            <TextBlock Text="Ganancia (%):" Foreground="White" Margin="0,10,0,5"/>
+            <TextBlock Text="Costo:" Style="{StaticResource FormLabel}"/>
+            <TextBox x:Name="txtCosto" Style="{StaticResource FormTextBox}" TextChanged="txtCosto_TextChanged"/>
+
+            <TextBlock Text="Ganancia (%):" Style="{StaticResource FormLabel}"/>
             <TextBlock x:Name="lblGananciaSeleccionada"
-           Text="30%" Foreground="White"
+           Text="30%" Foreground="{StaticResource MercoricaBlueBrush}"
            FontWeight="Bold" FontSize="16" Margin="0,0,0,5"/>
             <StackPanel Orientation="Horizontal">
                 <Slider x:Name="sliderGanancia" Minimum="30" Maximum="50" TickFrequency="5" IsSnapToTickEnabled="True" Ticks="30,35,40,45,50" TickPlacement="BottomRight" ValueChanged="sliderGanancia_ValueChanged" Width="300" Margin="0,0,0,10"/>
 
-                <TextBlock x:Name="txtPorcentaje" Foreground="White" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                <TextBlock x:Name="txtPorcentaje" Foreground="{StaticResource MercoricaTextBrush}" Margin="10,0,0,0" VerticalAlignment="Center"/>
             </StackPanel>
 
             <CheckBox x:Name="chkRedondearPrecio"
                       Content="Redondear precio final"
-                      Foreground="White"
+                      Foreground="{StaticResource MercoricaTextBrush}"
                       Margin="0,4,0,8"
                       Checked="OpcionesPrecio_Changed"
                       Unchecked="OpcionesPrecio_Changed"/>
 
             <CheckBox x:Name="chkEditarPrecioManual"
                       Content="Editar precio manualmente"
-                      Foreground="White"
+                      Foreground="{StaticResource MercoricaTextBrush}"
                       Margin="0,0,0,8"
                       Checked="OpcionesPrecio_Changed"
                       Unchecked="OpcionesPrecio_Changed"/>
 
-            <TextBlock Text="Precio (calculado):" Foreground="White" Margin="0,10,0,5"/>
+            <TextBlock Text="Precio (calculado):" Style="{StaticResource FormLabel}"/>
             <TextBox x:Name="txtPrecio" IsReadOnly="True" Background="#eee"/>
 
-            <TextBlock Text="Stock:" Foreground="White" Margin="0,10,0,5"/>
-            <TextBox x:Name="txtStock"/>
+            <TextBlock Text="Stock:" Style="{StaticResource FormLabel}"/>
+            <TextBox x:Name="txtStock" Style="{StaticResource FormTextBox}"/>
 
-            <TextBlock Text="Vendido:" Foreground="White" Margin="0,10,0,5"/>
+            <TextBlock Text="Vendido:" Style="{StaticResource FormLabel}"/>
             <CheckBox x:Name="chkEditarVendido"
                       Content="Editar vendidos"
-                      Foreground="White"
+                      Foreground="{StaticResource MercoricaTextBrush}"
                       Margin="0,0,0,8"
                       Checked="chkEditarVendido_Changed"
                       Unchecked="chkEditarVendido_Changed"/>
             <TextBox x:Name="txtVendido" IsReadOnly="True" Background="#eee"/>
         </StackPanel>
+        </Border>
 
         <!-- Botones Guardar y Cancelar -->
         <StackPanel Orientation="Horizontal" Grid.Row="2" HorizontalAlignment="Right" Margin="0,20,0,0">
-            <Button Content="Guardar" Click="BtnGuardar_Click" Margin="5" Width="100" Background="#28a745" Foreground="White"/>
-            <Button Content="Cancelar" Click="BtnCancelar_Click" Margin="5" Width="100" Background="#6c757d" Foreground="White"/>
+            <Button Content="Guardar" Click="BtnGuardar_Click" Margin="5" Width="100" Style="{StaticResource SuccessButton}"/>
+            <Button Content="Cancelar" Click="BtnCancelar_Click" Margin="5" Width="100" Style="{StaticResource SecondaryButton}"/>
         </StackPanel>
     </Grid>
 </Window>

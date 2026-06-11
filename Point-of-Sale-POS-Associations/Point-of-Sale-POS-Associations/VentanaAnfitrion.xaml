@@ -9,7 +9,7 @@
                 WindowState="Maximized"
         WindowStartupLocation="CenterScreen"
         Icon="{DynamicResource AppIcon}"
-        Background="#FF144734">
+        Background="{StaticResource MercoricaBackgroundBrush}">
 
     <Grid Margin="30">
         <Grid.RowDefinitions>
@@ -22,13 +22,23 @@
         </Grid.RowDefinitions>
 
         <!-- TÍTULO DE BIENVENIDA -->
-        <TextBlock x:Name="TextoBienvenida"
-                   Text="POS Asociación Empleados - Operador:"
-                   FontSize="30"
-                   FontWeight="Bold"
-                   Foreground="White"
-                   HorizontalAlignment="Center"
-                   Margin="0,20"/>
+        <Border Background="White" Padding="22" BorderBrush="{StaticResource MercoricaBorderBrush}" BorderThickness="1" Margin="0,0,0,18">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Left">
+                    <TextBlock x:Name="TextoBienvenida"
+                               Text="POS Asociación Empleados - Operador:"
+                               Style="{StaticResource PageTitle}"/>
+                    <TextBlock Text="Accesos principales para atención y consulta diaria."
+                               Style="{StaticResource PageSubtitle}"
+                               Margin="0"/>
+                </StackPanel>
+                <Image Source="/Imagenes/MercoricaLogo.png"
+                       DockPanel.Dock="Right"
+                       Width="160"
+                       Stretch="Uniform"
+                       HorizontalAlignment="Right"/>
+            </DockPanel>
+        </Border>
 
         <!-- CONTENIDO PRINCIPAL -->
         <Grid Grid.Row="1">
@@ -38,26 +48,31 @@
             </Grid.ColumnDefinitions>
 
             <!-- BOTONES PRINCIPALES -->
-            <UniformGrid Grid.Column="0" Rows="5" HorizontalAlignment="Stretch" VerticalAlignment="Top" Margin="20">
-                <Button Content="Inventario" Click="BtnVerInventario_Click" Margin="10" FontSize="16" Height="60"/>
-                <Button Content="Empleados / Asociados" Click="BtnClientes_Click" Margin="10" FontSize="16" Height="60"/>
-                <Button Content="Ventas" Click="BtnVentasPage_Click" Margin="10" FontSize="16" Height="60"/>
-                <Button Content="Cierre Caja" Click="BtnCierreCajaPage_Click" Margin="10" FontSize="16" Height="60" Visibility="Collapsed"/>
+            <UniformGrid Grid.Column="0" Rows="5" HorizontalAlignment="Stretch" VerticalAlignment="Top" Margin="20,0,20,0">
+                <Button Content="Inventario" Click="BtnVerInventario_Click" Style="{StaticResource SidebarMenuButton}"/>
+                <Button Content="Empleados / Asociados" Click="BtnClientes_Click" Style="{StaticResource SidebarMenuButton}"/>
+                <Button Content="Consumos Internos" Click="BtnVentasPage_Click" Style="{StaticResource SidebarMenuButton}"/>
+                <Button Content="Cierre Caja" Click="BtnCierreCajaPage_Click" Style="{StaticResource SidebarMenuButton}" Visibility="Collapsed"/>
             </UniformGrid>
 
             <!-- PANEL DERECHO -->
-            <StackPanel Grid.Column="1" Margin="20" VerticalAlignment="Top" HorizontalAlignment="Center">
-                <Image Source="/Imagenes/Blanco3.png"
-                       Width="180"
-                       Height="250"
-                       Stretch="Uniform"
-                       Margin="0,0,0,20"/>
-            </StackPanel>
+            <Border Grid.Column="1" Style="{StaticResource CardContainer}" Margin="20,0,0,0" VerticalAlignment="Top">
+                <StackPanel>
+                    <TextBlock Text="Atención de consumos" Style="{StaticResource SectionTitle}"/>
+                    <TextBlock Text="Seleccione Consumos Internos para registrar productos a un empleado activo."
+                               Style="{StaticResource PageSubtitle}"/>
+                    <Image Source="/Imagenes/MercoricaLogo.png"
+                           Width="220"
+                           Stretch="Uniform"
+                           HorizontalAlignment="Left"
+                           Margin="0,10,0,20"/>
+                </StackPanel>
+            </Border>
         </Grid>
 
         <!-- PIE DE PÁGINA -->
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,10,10">
-            <Button Content="Cerrar Sesión" Click="BtnLogout_Click" Width="180" Height="50" Background="Crimson" Foreground="White" FontWeight="Bold"/>
+            <Button Content="Cerrar Sesión" Click="BtnLogout_Click" Width="180" Height="50" Style="{StaticResource DangerButton}"/>
         </StackPanel>
     </Grid>
 </Window>

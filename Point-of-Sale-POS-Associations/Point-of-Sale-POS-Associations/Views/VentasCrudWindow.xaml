@@ -8,87 +8,78 @@
         Title="Gestión de Consumos"
         WindowStartupLocation="CenterScreen"
         WindowState="Maximized"
-        Background="#FF144734"
+        Background="{StaticResource MercoricaBackgroundBrush}"
         Icon="{DynamicResource AppIcon}">
 
-    <Grid Margin="20" Background="#FF144734">
+    <Grid Margin="20" Background="{StaticResource MercoricaBackgroundBrush}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-            <!-- Encabezado -->
-            <RowDefinition Height="*"/>
-            <!-- Tabla -->
             <RowDefinition Height="Auto"/>
-            <!-- Pie -->
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- Encabezado: Botones de acción -->
-        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,0,10" Grid.Row="0">
-            <TextBlock Text="Gestión de Consumos"
-                       Foreground="White"
-                       FontSize="24"
-                       FontWeight="Bold"
-                       VerticalAlignment="Center"
-                       Margin="0,0,20,0"/>
+        <Border Grid.Row="0" Style="{StaticResource CardContainer}">
+            <StackPanel>
+                <TextBlock Text="Gestión de Consumos" Style="{StaticResource PageTitle}"/>
+                <TextBlock Text="Consulte, reimprima o elimine consumos según su estado de corte."
+                           Style="{StaticResource PageSubtitle}"
+                           Margin="0"/>
+            </StackPanel>
+        </Border>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,0,14" Grid.Row="1">
             <Button Content="Eliminar Consumo" Click="EliminarVenta_Click"
-                    Width="130" Height="35" Margin="5,0"
-                    Background="#dc3545" Foreground="White"/>
+                    Width="150" Style="{StaticResource DangerButton}"/>
             <Button Content="Refrescar" Click="RefrescarVentas_Click"
-                    Width="100" Height="35" Margin="5,0"
-                    Background="#3498db" Foreground="White"/>
+                    Width="110" Style="{StaticResource PrimaryButton}"/>
             <Button Content="Volver" Click="BtnVolver_Click"
-                    Width="100" Height="35" Margin="20,0,0,0"
-                    Background="#fd7e14" Foreground="White"/>
+                    Width="100" Style="{StaticResource WarningButton}"/>
         </StackPanel>
 
-        <!-- Tabla de ventas -->
         <DataGrid x:Name="VentasDataGrid"
-                  Grid.Row="1"
+                  Grid.Row="2"
                   AutoGenerateColumns="False"
                   SelectionMode="Single"
-                  Margin="0,10,0,10"
-                  Background="White"
-                  RowBackground="White"
-                  AlternatingRowBackground="#FFF0F0F0"
-                  GridLinesVisibility="All"
-                  HeadersVisibility="Column"
+                  Margin="0,0,0,14"
                   IsReadOnly="True">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Factura" Binding="{Binding factura}" Width="70"/>
-                <DataGridTextColumn Header="Empleado / Asociado" Binding="{Binding nombre_cliente}" Width="120"/>
+                <DataGridTextColumn Header="Empleado / Asociado" Binding="{Binding nombre_cliente}" Width="170"/>
                 <DataGridTextColumn Header="ID Empleado" Binding="{Binding cliente_id}" Width="100"/>
-                <DataGridTextColumn Header="Total consumo" Binding="{Binding total}" Width="100"/>
-                <DataGridTextColumn Header="Fecha" Binding="{Binding fecha}" Width="100"/>
+                <DataGridTextColumn Header="Total consumo" Binding="{Binding total}" Width="120"/>
+                <DataGridTextColumn Header="Fecha" Binding="{Binding fecha}" Width="130"/>
                 <DataGridTextColumn Header="Hora" Binding="{Binding hora}" Width="100"/>
                 <DataGridTextColumn Header="Estado corte" Binding="{Binding estado_corte}" Width="110"/>
                 <DataGridTextColumn Header="ID Corte" Binding="{Binding idCorte}" Width="80"/>
-                <DataGridTextColumn Header="Tipo" Binding="{Binding metodo_pago}" Width="120"/>
+                <DataGridTextColumn Header="Tipo" Binding="{Binding metodo_pago}" Width="150"/>
                 <DataGridTextColumn Header="ID Usuario" Binding="{Binding usuario_id}" Width="100" Visibility="Collapsed"/>
                 <DataGridTextColumn Header="Voucher" Binding="{Binding numero_voucher}" Width="120" Visibility="Collapsed"/>
                 <DataGridTextColumn Header="Comprobante" Binding="{Binding numero_comprobante}" Width="120" Visibility="Collapsed"/>
                 <DataGridTextColumn Header="Monto Pagado" Binding="{Binding monto_pagado}" Width="100" Visibility="Collapsed"/>
                 <DataGridTextColumn Header="Vuelto" Binding="{Binding vuelto}" Width="100" Visibility="Collapsed"/>
-                <DataGridTemplateColumn Header="Detalle">
+                <DataGridTemplateColumn Header="Detalle" Width="130">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <Button Content="Ver Detalle" Click="VerDetalleVenta_Click"
-                                    Tag="{Binding factura}" Background="#FF3498DB" Foreground="White"/>
+                                    Tag="{Binding factura}" Style="{StaticResource TablePrimaryButton}" Width="96"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
-                <DataGridTemplateColumn Header="Acciones">
+                <DataGridTemplateColumn Header="Acciones" Width="135">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <Button Content="Reimprimir" Click="BtnReimprimir_Click" Tag="{Binding}" Background="#007bff" Foreground="White" Margin="4,0" Padding="4,2"/>
+                            <Button Content="Reimprimir" Click="BtnReimprimir_Click" Tag="{Binding}"
+                                    Style="{StaticResource TableSecondaryButton}" Width="104"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
             </DataGrid.Columns>
         </DataGrid>
 
-        <!-- Pie de página -->
         <TextBlock Text="* Los consumos incluidos en cortes cerrados no pueden modificarse ni eliminarse. La reimpresión sigue disponible."
-                   Grid.Row="2"
-                   Foreground="LightGray"
+                   Grid.Row="3"
+                   Foreground="{StaticResource MercoricaTextBrush}"
                    Margin="0,5,0,0"
                    FontStyle="Italic"/>
     </Grid>

@@ -9,7 +9,7 @@
         WindowState="Maximized"
         WindowStartupLocation="CenterScreen"
         Icon="{DynamicResource AppIcon}"
-        Background="#FF144734">
+        Background="{StaticResource MercoricaBackgroundBrush}">
 
     <Grid Margin="30">
         <Grid.RowDefinitions>
@@ -22,13 +22,23 @@
         </Grid.RowDefinitions>
 
         <!-- ENCABEZADO -->
-        <TextBlock x:Name="TextoBienvenida"
-                   Text="Bienvenido Administrador:"
-                   FontSize="30"
-                   FontWeight="Bold"
-                   Foreground="White"
-                   HorizontalAlignment="Center"
-                   Margin="0,20"/>
+        <Border Background="White" Padding="22" BorderBrush="{StaticResource MercoricaBorderBrush}" BorderThickness="1" Margin="0,0,0,18">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Left">
+                    <TextBlock x:Name="TextoBienvenida"
+                               Text="Bienvenido Administrador:"
+                               Style="{StaticResource PageTitle}"/>
+                    <TextBlock Text="Panel principal para consumos internos, empleados e inventario."
+                               Style="{StaticResource PageSubtitle}"
+                               Margin="0"/>
+                </StackPanel>
+                <Image Source="/Imagenes/MercoricaLogo.png"
+                       DockPanel.Dock="Right"
+                       Width="160"
+                       Stretch="Uniform"
+                       HorizontalAlignment="Right"/>
+            </DockPanel>
+        </Border>
 
         <!-- CUERPO PRINCIPAL -->
         <Grid Grid.Row="1">
@@ -38,32 +48,38 @@
             </Grid.ColumnDefinitions>
 
             <!-- MENÚ DE OPCIONES -->
-            <ScrollViewer Grid.Column="0" Margin="20" VerticalScrollBarVisibility="Auto">
-            <StackPanel Grid.Column="0" Margin="20" VerticalAlignment="Top">
-                <Button Content="Empleados / Asociados" Click="BtnClientes_Click" Margin="0,10" FontSize="16" Height="60"/>
-                <Button Content="Inventario" Click="BtnVerInventario_Click" Margin="0,10" FontSize="16" Height="60"/>
-                <Button Content="Consumos Internos" Click="BtnVentasPage_Click" Margin="0,10" FontSize="16" Height="60"/>
-                <Button Content="Gestión de Consumos" Click="BtnGestionConsumos_Click" Margin="0,10" FontSize="16" Height="60"/>
-                <Button Content="Cortes de Consumo" Click="BtnCortesConsumo_Click" Margin="0,10" FontSize="16" Height="60"/>
-                <Button Content="Donaciones" Click="BtnDonacionesPage_Click" Margin="0,10" FontSize="16" Height="60" Visibility="Collapsed"/>
-                <Button Content="Cierre Caja" Click="BtnCierreCajaPage_Click" Margin="0,10" FontSize="16" Height="60" Visibility="Collapsed"/>
-                <Button Content="Ingreso Caja" Click="BtnIngresoCajaPage_Click" FontSize="16" Height="60" Visibility="Collapsed"/>
-                <Button Content="Retiro Caja" Click="BtnRetiroCajaPage_Click" Margin="0,10" FontSize="16" Height="60" Visibility="Collapsed"/>
-                <Button Content="Usuarios" Click="BtnUsuariosPage_Click" FontSize="16" Height="60"/>
+            <ScrollViewer Grid.Column="0" Margin="20,0,20,0" VerticalScrollBarVisibility="Auto">
+            <StackPanel Grid.Column="0" VerticalAlignment="Top">
+                <Button Content="Empleados / Asociados" Click="BtnClientes_Click" Style="{StaticResource SidebarMenuButton}"/>
+                <Button Content="Inventario" Click="BtnVerInventario_Click" Style="{StaticResource SidebarMenuButton}"/>
+                <Button Content="Consumos Internos" Click="BtnVentasPage_Click" Style="{StaticResource SidebarMenuButton}"/>
+                <Button Content="Gestión de Consumos" Click="BtnGestionConsumos_Click" Style="{StaticResource SidebarMenuButton}"/>
+                <Button Content="Dashboard Administrativo" Click="BtnDashboardAdministrativo_Click" Style="{StaticResource SidebarMenuButton}"/>
+                <Button Content="Cortes de Consumo" Click="BtnCortesConsumo_Click" Style="{StaticResource SidebarMenuButton}"/>
+                <Button Content="Donaciones" Click="BtnDonacionesPage_Click" Style="{StaticResource SidebarMenuButton}" Visibility="Collapsed"/>
+                <Button Content="Cierre Caja" Click="BtnCierreCajaPage_Click" Style="{StaticResource SidebarMenuButton}" Visibility="Collapsed"/>
+                <Button Content="Ingreso Caja" Click="BtnIngresoCajaPage_Click" Style="{StaticResource SidebarMenuButton}" Visibility="Collapsed"/>
+                <Button Content="Retiro Caja" Click="BtnRetiroCajaPage_Click" Style="{StaticResource SidebarMenuButton}" Visibility="Collapsed"/>
+                <Button Content="Usuarios" Click="BtnUsuariosPage_Click" Style="{StaticResource SidebarMenuButton}"/>
             </StackPanel>
             </ScrollViewer>
 
             <!-- PANEL INFORMATIVO / EXTRA -->
-            <StackPanel Grid.Column="1" Margin="20" VerticalAlignment="Top" HorizontalAlignment="Center">
-                <Image Source="/Imagenes/Blanco3.png"
-                       Width="180"
-                       Height="250"
-                       Stretch="Uniform"
-                       Margin="0,0,0,20"/>
-                <Button Content="Abrir caja" Click="AbrirCaja_Click" Width="200" Height="45" Margin="0,10" Visibility="Collapsed"/>
-                <Button Content="Imprimir Prueba" Click="BtnImprimirPrueba_Click" Margin="5" Width="200" Height="45" Visibility="Collapsed"/>
+            <Border Grid.Column="1" Style="{StaticResource CardContainer}" Margin="20,0,0,0" VerticalAlignment="Top">
+                <StackPanel>
+                    <TextBlock Text="Operación diaria" Style="{StaticResource SectionTitle}"/>
+                    <TextBlock Text="Use Consumos Internos para registrar compras de empleados y Cortes de Consumo para preparar la deducción de planilla."
+                               Style="{StaticResource PageSubtitle}"/>
+                    <Image Source="/Imagenes/MercoricaLogo.png"
+                           Width="220"
+                           Stretch="Uniform"
+                           HorizontalAlignment="Left"
+                           Margin="0,10,0,20"/>
+                    <Button Content="Abrir caja" Click="AbrirCaja_Click" Width="200" Height="45" Margin="0,10" Visibility="Collapsed"/>
+                    <Button Content="Imprimir Prueba" Click="BtnImprimirPrueba_Click" Margin="5" Width="200" Height="45" Visibility="Collapsed"/>
 
-            </StackPanel>
+                </StackPanel>
+            </Border>
         </Grid>
 
         <!-- PIE DE PÁGINA -->
@@ -72,9 +88,7 @@
                     Click="BtnLogout_Click"
                     Width="180"
                     Height="50"
-                    Background="Crimson"
-                    Foreground="White"
-                    FontWeight="Bold"/>
+                    Style="{StaticResource DangerButton}"/>
         </StackPanel>
     </Grid>
 </Window>

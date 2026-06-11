@@ -5,8 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:PulperiaPOS"
         mc:Ignorable="d"
-        Title="POS Asociación Empleados - Inicio de Sesión" Height="560" Width="660"
-        Background="#FF144734" Icon="{DynamicResource AppIcon}"
+        Title="POS Asociación Empleados - Inicio de Sesión" Height="590" Width="660"
+        Background="{StaticResource MercoricaBackgroundBrush}" Icon="{DynamicResource AppIcon}"
         ResizeMode="CanMinimize" 
         SizeToContent="Manual"
         WindowStartupLocation="CenterScreen"
@@ -18,56 +18,66 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- Imagen -->
-        <StackPanel Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Top">
-            <TextBlock Text="POS Asociación Empleados"
-                       Foreground="White"
-                       FontSize="23"
-                       FontWeight="Bold"
-                       HorizontalAlignment="Center"
-                       Margin="0,0,0,2"/>
-            <TextBlock Text="Sistema de control interno de consumos"
-                       Foreground="White"
-                       FontSize="14"
-                       HorizontalAlignment="Center"
-                       Margin="0,0,0,14"/>
-            <Image Source="/Imagenes/Blanco1.png"
-                   MaxWidth="340"
-                   MaxHeight="200"
-                   HorizontalAlignment="Center"
-                   VerticalAlignment="Center"
-                   Stretch="Uniform"/>
-        </StackPanel>
+        <Border Grid.RowSpan="2"
+                Background="White"
+                BorderBrush="{StaticResource MercoricaBorderBrush}"
+                BorderThickness="1"
+                Padding="30"
+                MaxWidth="560"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
 
-        <!-- Formulario -->
-        <Grid Grid.Row="1"
-              Width="500"
-              Margin="0,14,0,0"
-              HorizontalAlignment="Center"
-              VerticalAlignment="Top">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-            </Grid.RowDefinitions>
+                <!-- Imagen -->
+                <StackPanel Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Top">
+                    <Image Source="/Imagenes/MercoricaLogo.png"
+                           MaxWidth="230"
+                           MaxHeight="90"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           Stretch="Uniform"
+                           Margin="0,0,0,12"/>
+                    <TextBlock Text="POS Asociación Empleados"
+                               Style="{StaticResource PageTitle}"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text="Sistema de control interno de consumos"
+                               Style="{StaticResource PageSubtitle}"
+                               HorizontalAlignment="Center"/>
+                </StackPanel>
 
-            <TextBlock Text="Usuario:" Foreground="White" Grid.Row="0" FontWeight="SemiBold"/>
-            <TextBox x:Name="txtUsuario" Height="26" Margin="0,5,0,12" Grid.Row="1" TabIndex="0"/>
+                <!-- Formulario -->
+                <Grid Grid.Row="1"
+                      Width="470"
+                      Margin="0,12,0,0"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Top">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
 
-            <TextBlock Text="Contraseña:" Foreground="White" Grid.Row="2" FontWeight="SemiBold"/>
-            <PasswordBox x:Name="txtContrasena" Height="26" Margin="0,5,0,14" Grid.Row="3" TabIndex="1" KeyDown="TxtContrasena_KeyDown"/>
+                    <TextBlock Text="Usuario:" Style="{StaticResource FormLabel}" Grid.Row="0"/>
+                    <TextBox x:Name="txtUsuario" Style="{StaticResource FormTextBox}" Margin="0,5,0,12" Grid.Row="1" TabIndex="0"/>
 
-            <Button Content="Ingresar"
-                    Click="BtnIngresar_Click"
-                    Height="30"
-                    Grid.Row="4"
-                    HorizontalAlignment="Stretch"
-                    Background="#28a745"
-                    Foreground="White"
-                    FontWeight="Bold"
-                    TabIndex="2"/>
-        </Grid>
+                    <TextBlock Text="Contraseña:" Style="{StaticResource FormLabel}" Grid.Row="2"/>
+                    <PasswordBox x:Name="txtContrasena" Height="32" Margin="0,5,0,18" Grid.Row="3" TabIndex="1" KeyDown="TxtContrasena_KeyDown"/>
+
+                    <Button Content="Ingresar"
+                            Click="BtnIngresar_Click"
+                            Style="{StaticResource PrimaryButton}"
+                            Height="38"
+                            Grid.Row="4"
+                            HorizontalAlignment="Stretch"
+                            TabIndex="2"/>
+                </Grid>
+            </Grid>
+        </Border>
     </Grid>
 </Window>

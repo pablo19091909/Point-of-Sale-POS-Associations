@@ -8,7 +8,7 @@
         WindowStartupLocation="CenterScreen"
         ResizeMode="CanResize"
         WindowState="Maximized"
-        Background="#FF144734"
+        Background="{StaticResource MercoricaBackgroundBrush}"
         Icon="{DynamicResource AppIcon}">
 
 
@@ -55,6 +55,7 @@
     <Grid Margin="20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <!-- Barra de búsqueda -->
             <RowDefinition Height="*"/>
             <!-- Tabla -->
@@ -62,23 +63,32 @@
             <!-- Botones -->
         </Grid.RowDefinitions>
 
+        <Border Grid.Row="0" Style="{StaticResource CardContainer}">
+            <StackPanel>
+                <TextBlock Text="Empleados / Asociados" Style="{StaticResource PageTitle}"/>
+                <TextBlock Text="Administre empleados activos, datos de contacto, departamento y límite de consumo."
+                           Style="{StaticResource PageSubtitle}"
+                           Margin="0"/>
+            </StackPanel>
+        </Border>
+
         <!-- Encabezado de búsqueda -->
-        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,0,10">
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,0,14">
             <TextBox x:Name="txtBuscar"
                      Width="250"
                      Height="30"
                      Style="{StaticResource PlaceholderTextBox}"
                      Tag="Buscar por codigo, nombre, cedula o departamento"
                      TextChanged="BtnBuscar_Click"/>
-            <Button Content="Buscar" Width="70" Margin="5,0" Click="BtnBuscar_Click"/>
+            <Button Content="Buscar" Width="80" Margin="5,0" Style="{StaticResource PrimaryButton}" Click="BtnBuscar_Click"/>
             <Button Content="Volver" Width="80" Margin="5,0"
-                    Background="#fd7e14" Foreground="White"
+                    Style="{StaticResource WarningButton}"
                     Click="BtnVolver_Click"/>
         </StackPanel>
 
         <!-- Tabla de empleados/asociados -->
         <DataGrid x:Name="dataGridClientes"
-                  Grid.Row="1"
+                  Grid.Row="2"
                   AutoGenerateColumns="False"
                   IsReadOnly="True"
                   Margin="0"
@@ -111,16 +121,16 @@
         </DataGrid>
 
         <!-- Botones de acción -->
-        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
             <Button x:Name="BtnAgregar" Content="Agregar empleado" Click="BtnAgregar_Click"
-                    Width="90" Height="35" Margin="5,0"
-                    Background="#28a745" Foreground="White"/>
+                    Width="130" Height="35" Margin="5,0"
+                    Style="{StaticResource SuccessButton}"/>
             <Button x:Name="BtnEditar" Content="Editar" Click="BtnEditar_Click"
                     Width="90" Height="35" Margin="5,0"
-                    Background="#3498DB" Foreground="White"/>
+                    Style="{StaticResource PrimaryButton}"/>
             <Button x:Name="BtnEliminar" Content="Eliminar" Click="BtnEliminar_Click"
                     Width="90" Height="35" Margin="5,0"
-                    Background="#dc3545" Foreground="White"/>
+                    Style="{StaticResource DangerButton}"/>
             <Button Content="Historial Liberaciones"
         Width="160"
         Margin="5,0"

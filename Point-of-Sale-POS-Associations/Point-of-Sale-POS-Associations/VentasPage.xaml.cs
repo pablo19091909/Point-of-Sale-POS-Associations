@@ -22,6 +22,8 @@ namespace PulperiaPOS
     public partial class VentasPage : Window
     {
         private List<ProductoVenta> productosEnVenta = new();
+        private readonly List<ComboBoxItem> clientesComboItems = new();
+        private bool filtrandoClientes;
         private static bool PermitirSqlFallback =>
             string.Equals(
                 Environment.GetEnvironmentVariable("POS_WPF_ALLOW_SQL_FALLBACK"),
@@ -31,6 +33,7 @@ namespace PulperiaPOS
         public VentasPage()
         {
             InitializeComponent();
+            CargarMetodoPago();
             CargarClientes();
             ActualizarTotal();
             this.Loaded += VentasPage_Loaded;
@@ -39,7 +42,8 @@ namespace PulperiaPOS
         }
         private async void CargarClientes()
         {
-            ClienteComboBox.Items.Clear();
+            clientesComboItems.Clear();
+            ClienteComboBox.ItemsSource = null;
 
             try
             {
@@ -60,6 +64,7 @@ namespace PulperiaPOS
                 foreach (var cliente in result.Data)
                     AgregarClienteComboBox(cliente.IdCliente, cliente.Nombre, cliente.CodigoEmpleado, cliente.Departamento);
 
+                AplicarFiltroClientes(string.Empty);
                 ClienteComboBox.SelectedIndex = -1;
             }
             catch (HttpRequestException ex)
@@ -108,7 +113,8 @@ namespace PulperiaPOS
         private void CargarClientesDesdeSql()
         {
             ValidarSqlFallbackPermitido();
-            ClienteComboBox.Items.Clear();
+            clientesComboItems.Clear();
+            ClienteComboBox.ItemsSource = null;
 
             using var connection = DBConnection.GetConnection();
             string query = @"
@@ -132,6 +138,7 @@ namespace PulperiaPOS
                 AgregarClienteComboBox(id, nombre, codigo, departamento);
             }
 
+            AplicarFiltroClientes(string.Empty);
             ClienteComboBox.SelectedIndex = -1;
         }
 
@@ -141,17 +148,40 @@ namespace PulperiaPOS
             if (!string.IsNullOrWhiteSpace(departamento))
                 etiqueta += $" ({departamento})";
 
-            ClienteComboBox.Items.Add(new ComboBoxItem
+            clientesComboItems.Add(new ComboBoxItem
             {
                 Content = etiqueta,
                 Tag = id
             });
         }
 
+        private void AplicarFiltroClientes(string filtro)
+        {
+            filtrandoClientes = true;
+
+            try
+            {
+                var texto = (filtro ?? string.Empty).Trim();
+                var resultados = string.IsNullOrWhiteSpace(texto)
+                    ? clientesComboItems
+                    : clientesComboItems
+                        .Where(item => (item.Content?.ToString() ?? string.Empty)
+                            .IndexOf(texto, StringComparison.OrdinalIgnoreCase) >= 0)
+                        .ToList();
+
+                ClienteComboBox.ItemsSource = resultados;
+            }
+            finally
+            {
+                filtrandoClientes = false;
+            }
+        }
+
         private void CargarMetodoPago()
         {
             MetodoPagoComboBox.Items.Clear();
             MetodoPagoComboBox.Items.Add(new ComboBoxItem { Content = "Consumo Interno" });
+            MetodoPagoComboBox.Items.Add(new ComboBoxItem { Content = "SINPE Móvil" });
             MetodoPagoComboBox.SelectedIndex = 0;
         }
 
@@ -370,7 +400,10 @@ namespace PulperiaPOS
             }
 
             string empleadoSeleccionado = (ClienteComboBox.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "";
-            const string metodoPagoSeleccionado = "Consumo Interno";
+            string metodoPagoSeleccionado = ObtenerMetodoPagoSeleccionado();
+            string numeroComprobante = metodoPagoSeleccionado.Contains("SINPE", StringComparison.OrdinalIgnoreCase)
+                ? ComprobanteTextBox.Text.Trim()
+                : string.Empty;
             double totalVenta = productosEnVenta.Sum(p => p.Subtotal);
 
             if (MessageBox.Show($"¿Desea registrar este consumo interno por ₡{totalVenta:N2}?", "Confirmar consumo", MessageBoxButton.YesNo) != MessageBoxResult.Yes)
@@ -386,7 +419,7 @@ namespace PulperiaPOS
                     ClienteId: idCliente,
                     MetodoPago: metodoPagoSeleccionado,
                     NumeroVoucher: string.Empty,
-                    NumeroComprobante: string.Empty,
+                    NumeroComprobante: numeroComprobante,
                     MontoPagado: 0,
                     Items: productosEnVenta
                         .Select(p => new VentaItemApiRequest(p.IdProducto, p.Cantidad))
@@ -485,6 +518,15 @@ namespace PulperiaPOS
                 return false;
             }
 
+            string metodoPago = ObtenerMetodoPagoSeleccionado();
+            if (metodoPago.Contains("SINPE", StringComparison.OrdinalIgnoreCase) &&
+                string.IsNullOrWhiteSpace(ComprobanteTextBox.Text))
+            {
+                MessageBox.Show("Ingrese el número de comprobante para registrar el pago por SINPE Móvil.");
+                ComprobanteTextBox.Focus();
+                return false;
+            }
+
             return true;
         }
 
@@ -559,9 +601,38 @@ namespace PulperiaPOS
             ventasWindow.ShowDialog(); // o .Show()
             BuscarProductoTextBox.Focus();
         }
+
+        private void ClienteComboBox_KeyUp(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter)
+            {
+                if (ClienteComboBox.SelectedItem is ComboBoxItem)
+                {
+                    BuscarProductoTextBox.Focus();
+                    e.Handled = true;
+                }
+
+                return;
+            }
+
+            if (e.Key == Key.Up || e.Key == Key.Down || e.Key == Key.Tab || e.Key == Key.Escape)
+                return;
+
+            string texto = ClienteComboBox.Text;
+            AplicarFiltroClientes(texto);
+            ClienteComboBox.Text = texto;
+            ClienteComboBox.IsDropDownOpen = true;
+        }
+
+        private void ClienteComboBox_DropDownOpened(object sender, EventArgs e)
+        {
+            AplicarFiltroClientes(ClienteComboBox.Text);
+        }
+
         private void ClienteComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            BuscarProductoTextBox.Focus();
+            if (!filtrandoClientes && ClienteComboBox.SelectedItem is ComboBoxItem)
+                BuscarProductoTextBox.Focus();
         }
 
 
@@ -585,12 +656,21 @@ namespace PulperiaPOS
         private void MetodoPagoComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             VoucherPanel.Visibility = Visibility.Collapsed;
-            ComprobantePanel.Visibility = Visibility.Collapsed;
+            string metodoPago = ObtenerMetodoPagoSeleccionado();
+            ComprobantePanel.Visibility = metodoPago.Contains("SINPE", StringComparison.OrdinalIgnoreCase)
+                ? Visibility.Visible
+                : Visibility.Collapsed;
             MontoPagadoPanel.Visibility = Visibility.Collapsed;
             VueltoPanel.Visibility = Visibility.Collapsed;
             VoucherTextBox.Clear();
-            ComprobanteTextBox.Clear();
+            if (ComprobantePanel.Visibility != Visibility.Visible)
+                ComprobanteTextBox.Clear();
             BuscarProductoTextBox.Focus();
+        }
+
+        private string ObtenerMetodoPagoSeleccionado()
+        {
+            return (MetodoPagoComboBox.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "Consumo Interno";
         }
 
 

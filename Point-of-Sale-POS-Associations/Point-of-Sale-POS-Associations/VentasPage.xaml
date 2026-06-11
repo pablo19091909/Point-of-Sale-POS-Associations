@@ -7,7 +7,7 @@
         mc:Ignorable="d"
         Title="Consumos Internos"
         Icon="{DynamicResource AppIcon}"
-        Background="#FF144734"
+        Background="{StaticResource MercoricaBackgroundBrush}"
         WindowStartupLocation="CenterScreen"
         WindowState="Maximized"
         ResizeMode="CanResize">
@@ -50,71 +50,103 @@
         </Style>
     </Window.Resources>
 
-    <Grid Background="#FF144734" Margin="10">
+    <Grid Background="{StaticResource MercoricaBackgroundBrush}" Margin="20">
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
+        <Border Grid.Row="0" Style="{StaticResource CardContainer}">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Left">
+                    <TextBlock Text="Consumos Internos" Style="{StaticResource PageTitle}"/>
+                    <TextBlock Text="Registre productos a empleados/asociados activos. El total se enviará a POS.Api para validación y rebajo de inventario."
+                               Style="{StaticResource PageSubtitle}"
+                               Margin="0"/>
+                </StackPanel>
+                <TextBlock Text="API"
+                           DockPanel.Dock="Right"
+                           Foreground="{StaticResource MercoricaGreenBrush}"
+                           FontWeight="Bold"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Right"/>
+            </DockPanel>
+        </Border>
+
         <!-- PARTE SUPERIOR -->
-        <StackPanel Orientation="Horizontal" Margin="0,0,0,10" Grid.Row="0" HorizontalAlignment="Stretch" Background="#FF144734">
-            <StackPanel Margin="5" Width="250">
-                <TextBlock Text="Empleado / Asociado:" FontWeight="Bold" Foreground="White"/>
-                <ComboBox x:Name="ClienteComboBox" SelectionChanged="ClienteComboBox_SelectionChanged" ToolTip="Seleccione un empleado/asociado activo"/>
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,14" Grid.Row="1" HorizontalAlignment="Stretch" Background="White">
+            <StackPanel Margin="14,10" Width="380">
+                <TextBlock Text="Empleado / Asociado:" Style="{StaticResource FormLabel}"/>
+                <ComboBox x:Name="ClienteComboBox"
+                          Style="{StaticResource FormComboBox}"
+                          IsEditable="True"
+                          IsTextSearchEnabled="False"
+                          StaysOpenOnEdit="True"
+                          MaxDropDownHeight="360"
+                          KeyUp="ClienteComboBox_KeyUp"
+                          DropDownOpened="ClienteComboBox_DropDownOpened"
+                          SelectionChanged="ClienteComboBox_SelectionChanged"
+                          ToolTip="Escriba código, nombre o departamento para buscar empleados/asociados activos"/>
+                <TextBlock Text="Busque por código, nombre o departamento"
+                           Foreground="{StaticResource MercoricaBlueSecondaryBrush}"
+                           FontSize="12"
+                           Margin="0,4,0,0"/>
             </StackPanel>
 
-            <StackPanel x:Name="CamposAdicionalesPanel" Margin="5" Width="200" Visibility="Collapsed">
-                <TextBlock Text="Tipo de registro:" FontWeight="Bold" Foreground="White"/>
-                <ComboBox x:Name="MetodoPagoComboBox" SelectionChanged="MetodoPagoComboBox_SelectionChanged">
+            <StackPanel x:Name="CamposAdicionalesPanel" Margin="14,10" Width="220">
+                <TextBlock Text="Método de pago:" Style="{StaticResource FormLabel}"/>
+                <ComboBox x:Name="MetodoPagoComboBox" Style="{StaticResource FormComboBox}" SelectionChanged="MetodoPagoComboBox_SelectionChanged">
                     <ComboBoxItem Content="Consumo Interno" />
+                    <ComboBoxItem Content="SINPE Móvil" />
                 </ComboBox>
             </StackPanel>
 
             <StackPanel Margin="5" x:Name="VoucherPanel" Visibility="Collapsed">
-                <TextBlock Text="Número de Voucher:" FontWeight="Bold" Foreground="White"/>
-                <TextBox x:Name="VoucherTextBox" TextChanged="VoucherTextBox_TextChanged"/>
+                <TextBlock Text="Número de Voucher:" Style="{StaticResource FormLabel}"/>
+                <TextBox x:Name="VoucherTextBox" Style="{StaticResource FormTextBox}" TextChanged="VoucherTextBox_TextChanged"/>
             </StackPanel>
 
-            <StackPanel Margin="5" x:Name="ComprobantePanel" Visibility="Collapsed">
-                <TextBlock Text="Número de Comprobante:" FontWeight="Bold" Foreground="White"/>
-                <TextBox x:Name="ComprobanteTextBox" TextChanged="ComprobanteTextBox_TextChanged"/>
+            <StackPanel Margin="14,10" x:Name="ComprobantePanel" Width="240" Visibility="Collapsed">
+                <TextBlock Text="Número de comprobante SINPE:" Style="{StaticResource FormLabel}"/>
+                <TextBox x:Name="ComprobanteTextBox" Style="{StaticResource FormTextBox}" TextChanged="ComprobanteTextBox_TextChanged"/>
             </StackPanel>
 
             <StackPanel x:Name="MontoPagadoPanel" Margin="5" Visibility="Collapsed">
-                <TextBlock Text="Monto recibido:" FontWeight="Bold" Foreground="White"/>
-                <TextBox x:Name="MontoPagadoTextBox" TextChanged="CalcularVuelto"/>
+                <TextBlock Text="Monto recibido:" Style="{StaticResource FormLabel}"/>
+                <TextBox x:Name="MontoPagadoTextBox" Style="{StaticResource FormTextBox}" TextChanged="CalcularVuelto"/>
             </StackPanel>
 
             <StackPanel x:Name="VueltoPanel" Margin="5" Visibility="Collapsed">
-                <TextBlock Text="Cambio:" FontWeight="Bold" Foreground="White"/>
-                <TextBox x:Name="VueltoTextBox" IsReadOnly="True"/>
+                <TextBlock Text="Cambio:" Style="{StaticResource FormLabel}"/>
+                <TextBox x:Name="VueltoTextBox" Style="{StaticResource FormTextBox}" IsReadOnly="True"/>
             </StackPanel>
 
             <StackPanel Margin="5" Visibility="Collapsed">
-                <TextBlock Text="Saldo:" FontWeight="Bold" Foreground="White"/>
-                <TextBlock x:Name="SaldoClienteTextBlock" Text="₡0.00" Foreground="White"/>
+                <TextBlock Text="Saldo:" Style="{StaticResource FormLabel}"/>
+                <TextBlock x:Name="SaldoClienteTextBlock" Text="₡0.00" Foreground="{StaticResource MercoricaTextBrush}"/>
             </StackPanel>
 
             <StackPanel Margin="5" Visibility="Collapsed">
-                <TextBlock Text="Saldo Restante:" FontWeight="Bold" Foreground="White"/>
-                <TextBlock x:Name="SaldoRestanteTextBlock" Text="₡0.00" Foreground="White"/>
+                <TextBlock Text="Saldo Restante:" Style="{StaticResource FormLabel}"/>
+                <TextBlock x:Name="SaldoRestanteTextBlock" Text="₡0.00" Foreground="{StaticResource MercoricaTextBrush}"/>
             </StackPanel>
 
             
         </StackPanel>
 
         <!-- PARTE CENTRAL -->
-        <Grid Grid.Row="1" Background="#FF144734">
+        <Grid Grid.Row="2" Background="White" Margin="0,0,0,14">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
             <!-- Búsqueda -->
-            <StackPanel Orientation="Horizontal" Margin="0,0,0,10" Grid.Row="0">
+            <StackPanel Orientation="Horizontal" Margin="14" Grid.Row="0">
                 <StackPanel Margin="5">
-                    <TextBlock Text="Producto:" FontWeight="Bold" Margin="0,0,0,5" Foreground="White"/>
+                    <TextBlock Text="Producto:" Style="{StaticResource FormLabel}" Margin="0,0,0,5"/>
                     <TextBox x:Name="BuscarProductoTextBox"
                              Style="{StaticResource PlaceholderTextBox}"
                              Tag="Buscar producto por código o nombre"
@@ -122,12 +154,12 @@
                              Width="300"/>
                 </StackPanel>
                 <Button Content="Agregar producto" Click="AgregarProducto_Click" Margin="5" VerticalAlignment="Bottom"
-                        Background="#28a745" Foreground="White"/>
+                        Style="{StaticResource SuccessButton}"/>
             </StackPanel>
 
             <!-- DataGrid -->
             <DataGrid x:Name="ProductosDataGrid" Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False"
-                      Margin="0" CellEditEnding="ProductosDataGrid_CellEditEnding">
+                      Margin="14,0,14,14" CellEditEnding="ProductosDataGrid_CellEditEnding">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="Nombre" Binding="{Binding Nombre}" Width="*"/>
                     <DataGridTextColumn Header="Cantidad" Binding="{Binding Cantidad, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="100" IsReadOnly="False"/>
@@ -137,7 +169,7 @@
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <Button Content="Eliminar" Click="EliminarProducto_Click"
-                                        Background="#dc3545" Foreground="White"/>
+                                        Style="{StaticResource DangerButton}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
@@ -147,19 +179,19 @@
 
         <!-- PARTE INFERIOR -->
         
-        <StackPanel Orientation="Horizontal" Margin="0,10,0,0" Grid.Row="2" HorizontalAlignment="Right">
-            <CheckBox x:Name="ImprimirReciboCheckBox" Content="Imprimir recibo" IsChecked="True" Foreground="White" Margin="10"/>
-            <TextBlock Text="Total consumo:" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" Margin="5" Foreground="White"/>
-            <TextBlock x:Name="TotalVentaTextBlock" Text="₡0.00" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" Margin="5" Foreground="White"/>
-            <Button x:Name="PagarButton" Content="Registrar consumo" Click="Pagar_Click" Margin="5" Background="#28a745" Foreground="White" Width="170"/>
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,0" Grid.Row="3" HorizontalAlignment="Right">
+            <CheckBox x:Name="ImprimirReciboCheckBox" Content="Imprimir recibo" IsChecked="True" Foreground="{StaticResource MercoricaTextBrush}" Margin="10"/>
+            <TextBlock Text="Total consumo:" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" Margin="5" Foreground="{StaticResource MercoricaTextBrush}"/>
+            <TextBlock x:Name="TotalVentaTextBlock" Text="₡0.00" Style="{StaticResource TotalAmountDisplay}" Margin="5"/>
+            <Button x:Name="PagarButton" Content="Registrar consumo" Click="Pagar_Click" Margin="5" Style="{StaticResource SuccessButton}" Width="180"/>
         </StackPanel>
 
-        <StackPanel Orientation="Horizontal" Margin="0,10,0,0" Grid.Row="2" HorizontalAlignment="Left">
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,0" Grid.Row="3" HorizontalAlignment="Left">
             <Button Content="Gestión de consumos" Width="150" Margin="5" Click="VerVentas_Click"
-                    Background="#FF3498DB" Foreground="White"/>
-            <Button Content="Limpiar" Click="LimpiarTodo_Click" Margin="5" Background="#ccc" Width="90"/>
+                    Style="{StaticResource PrimaryButton}"/>
+            <Button Content="Limpiar" Click="LimpiarTodo_Click" Margin="5" Style="{StaticResource SecondaryButton}" Width="90"/>
             <Button Content="Volver" Click="BtnVolver_Click" Width="80" Height="30"
-                    Background="#fd7e14" Foreground="White"/>
+                    Style="{StaticResource WarningButton}"/>
         </StackPanel>
     </Grid>
 </Window>

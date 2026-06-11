@@ -8,12 +8,13 @@
         Height="680"
         Width="820"
         Icon="{DynamicResource AppIcon}"
-        Background="#FF144734"
+        Background="{StaticResource MercoricaBackgroundBrush}"
         ResizeMode="CanResize"
         WindowStartupLocation="CenterScreen">
 
     <Grid Margin="20">
         <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <Border Style="{StaticResource CardContainer}" MaxWidth="720" HorizontalAlignment="Center">
             <Grid MaxWidth="680" HorizontalAlignment="Center">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
@@ -34,79 +35,80 @@
                 </Grid.RowDefinitions>
 
                 <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,10,10">
-                    <Label Content="Codigo empleado/asociado *:" Foreground="White"/>
-                    <TextBox x:Name="txtCodigoEmpleado"/>
+                    <Label Content="Código empleado/asociado *:" Foreground="{StaticResource MercoricaTextBrush}"/>
+                    <TextBox x:Name="txtCodigoEmpleado" Style="{StaticResource FormTextBox}"/>
                 </StackPanel>
 
                 <StackPanel Grid.Row="0" Grid.Column="1" Margin="10,0,0,10">
-                    <Label Content="Estado:" Foreground="White"/>
-                    <ComboBox x:Name="cmbEstado" Height="24">
+                    <Label Content="Estado:" Foreground="{StaticResource MercoricaTextBrush}"/>
+                    <ComboBox x:Name="cmbEstado" Style="{StaticResource FormComboBox}">
                         <ComboBoxItem Content="Activo"/>
                         <ComboBoxItem Content="Inactivo"/>
                     </ComboBox>
                 </StackPanel>
 
                 <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Margin="0,0,0,10">
-                    <Label Content="Nombre del empleado/asociado *:" Foreground="White"/>
-                    <TextBox x:Name="txtNombre"/>
+                    <Label Content="Nombre del empleado/asociado *:" Foreground="{StaticResource MercoricaTextBrush}"/>
+                    <TextBox x:Name="txtNombre" Style="{StaticResource FormTextBox}"/>
                 </StackPanel>
 
                 <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,10,10">
-                    <Label Content="Cedula:" Foreground="White"/>
-                    <TextBox x:Name="txtCedula"/>
+                    <Label Content="Cédula:" Foreground="{StaticResource MercoricaTextBrush}"/>
+                    <TextBox x:Name="txtCedula" Style="{StaticResource FormTextBox}"/>
                 </StackPanel>
 
                 <StackPanel Grid.Row="2" Grid.Column="1" Margin="10,0,0,10">
-                    <Label Content="Fecha de ingreso:" Foreground="White"/>
+                    <Label Content="Fecha de ingreso:" Foreground="{StaticResource MercoricaTextBrush}"/>
                     <DatePicker x:Name="dpFechaIngreso"/>
                 </StackPanel>
 
                 <StackPanel Grid.Row="3" Grid.Column="0" Margin="0,0,10,10">
-                    <Label Content="Departamento:" Foreground="White"/>
-                    <TextBox x:Name="txtDepartamento"/>
+                    <Label Content="Departamento:" Foreground="{StaticResource MercoricaTextBrush}"/>
+                    <TextBox x:Name="txtDepartamento" Style="{StaticResource FormTextBox}"/>
                 </StackPanel>
 
                 <StackPanel Grid.Row="3" Grid.Column="1" Margin="10,0,0,10">
-                    <Label Content="Puesto:" Foreground="White"/>
-                    <TextBox x:Name="txtPuesto"/>
+                    <Label Content="Puesto:" Foreground="{StaticResource MercoricaTextBrush}"/>
+                    <TextBox x:Name="txtPuesto" Style="{StaticResource FormTextBox}"/>
                 </StackPanel>
 
                 <StackPanel Grid.Row="4" Grid.Column="0" Margin="0,0,10,10">
-                    <Label Content="Correo:" Foreground="White"/>
-                    <TextBox x:Name="txtCorreo"/>
+                    <Label Content="Correo:" Foreground="{StaticResource MercoricaTextBrush}"/>
+                    <TextBox x:Name="txtCorreo" Style="{StaticResource FormTextBox}"/>
                 </StackPanel>
 
                 <StackPanel Grid.Row="4" Grid.Column="1" Margin="10,0,0,10">
-                    <Label Content="Telefono:" Foreground="White"/>
-                    <TextBox x:Name="txtTelefono"/>
+                    <Label Content="Teléfono:" Foreground="{StaticResource MercoricaTextBrush}"/>
+                    <TextBox x:Name="txtTelefono" Style="{StaticResource FormTextBox}"/>
                 </StackPanel>
 
                 <StackPanel Grid.Row="5" Grid.Column="0" Margin="0,0,10,10">
-                    <Label Content="Limite de consumo:" Foreground="White"/>
-                    <TextBox x:Name="txtLimiteConsumo"/>
+                    <Label Content="Límite de consumo:" Foreground="{StaticResource MercoricaTextBrush}"/>
+                    <TextBox x:Name="txtLimiteConsumo" Style="{StaticResource FormTextBox}"/>
                 </StackPanel>
 
-                <StackPanel Grid.Row="5" Grid.Column="1" Margin="10,0,0,10">
-                    <Label Content="Saldo legado:" Foreground="White"/>
-                    <TextBox x:Name="txtSaldo"/>
+                <StackPanel Grid.Row="5" Grid.Column="1" Margin="10,0,0,10" Visibility="Collapsed">
+                    <Label Content="Saldo legado:" Foreground="{StaticResource MercoricaTextBrush}"/>
+                    <TextBox x:Name="txtSaldo" Style="{StaticResource FormTextBox}"/>
                 </StackPanel>
 
                 <StackPanel Grid.Row="6" Grid.ColumnSpan="2" Margin="0,0,0,10">
-                    <Label Content="Observaciones:" Foreground="White"/>
+                    <Label Content="Observaciones:" Foreground="{StaticResource MercoricaTextBrush}"/>
                     <TextBox x:Name="txtObservaciones" Height="70" TextWrapping="Wrap" AcceptsReturn="True" MaxLength="500"/>
                 </StackPanel>
 
                 <StackPanel Grid.Row="7" Grid.ColumnSpan="2" Visibility="Collapsed">
-                    <Label Content="Comprobante legado:" Foreground="White"/>
+                    <Label Content="Comprobante legado:" Foreground="{StaticResource MercoricaTextBrush}"/>
                     <TextBox x:Name="txtComprobante"/>
                 </StackPanel>
 
                 <StackPanel Grid.Row="8" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
-                    <Button Content="Guardar" Width="90" Click="BtnGuardar_Click" Margin="5"/>
-                    <Button Content="Cancelar" Width="90" Click="BtnCancelar_Click" Margin="5"/>
-                    <Button Content="Volver" Click="BtnVolver_Click" Width="90" Margin="5"/>
+                    <Button Content="Guardar" Width="90" Click="BtnGuardar_Click" Margin="5" Style="{StaticResource SuccessButton}"/>
+                    <Button Content="Cancelar" Width="90" Click="BtnCancelar_Click" Margin="5" Style="{StaticResource SecondaryButton}"/>
+                    <Button Content="Volver" Click="BtnVolver_Click" Width="90" Margin="5" Style="{StaticResource WarningButton}"/>
                 </StackPanel>
             </Grid>
+            </Border>
         </ScrollViewer>
     </Grid>
 </Window>

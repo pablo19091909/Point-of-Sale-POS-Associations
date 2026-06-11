@@ -1,0 +1,306 @@
+<Window x:Class="PulperiaPOS.Views.DashboardAdministrativoWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Dashboard Administrativo"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized"
+        Background="{StaticResource MercoricaBackgroundBrush}"
+        Icon="{DynamicResource AppIcon}">
+
+    <Window.Resources>
+        <Style x:Key="DashboardCard" TargetType="Border" BasedOn="{StaticResource CardContainer}">
+            <Setter Property="MinWidth" Value="220"/>
+            <Setter Property="Margin" Value="0,0,12,12"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20" Background="{StaticResource MercoricaBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Style="{StaticResource CardContainer}">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Left">
+                    <TextBlock Text="Dashboard Administrativo" Style="{StaticResource PageTitle}"/>
+                    <TextBlock Text="Resumen de consumo, inventario, empleados y cortes de planilla"
+                               Style="{StaticResource PageSubtitle}"
+                               Margin="0"/>
+                    <TextBlock x:Name="UltimaActualizacionTextBlock"
+                               Text="Última actualización: pendiente"
+                               Foreground="{StaticResource MercoricaBlueSecondaryBrush}"
+                               FontWeight="SemiBold"/>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Button x:Name="ActualizarButton" Content="Actualizar" Click="ActualizarButton_Click"
+                            Width="120" Style="{StaticResource PrimaryButton}"/>
+                    <Button Content="Volver" Click="VolverButton_Click"
+                            Width="90" Style="{StaticResource WarningButton}"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Border Style="{StaticResource CardContainer}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="180"/>
+                            <ColumnDefinition Width="180"/>
+                            <ColumnDefinition Width="260"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                            <TextBlock Text="Fecha inicial" Style="{StaticResource FormLabel}"/>
+                            <DatePicker x:Name="FechaInicioPicker" Height="32"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                            <TextBlock Text="Fecha final" Style="{StaticResource FormLabel}"/>
+                            <DatePicker x:Name="FechaFinPicker" Height="32"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Margin="0,0,12,0">
+                            <TextBlock Text="Departamento" Style="{StaticResource FormLabel}"/>
+                            <TextBox x:Name="DepartamentoTextBox" Style="{StaticResource FormTextBox}" ToolTip="Opcional. Escriba el departamento exacto si desea filtrar."/>
+                        </StackPanel>
+                        <Button Grid.Column="3" Content="Aplicar filtros" Click="AplicarFiltrosButton_Click"
+                                Width="130" VerticalAlignment="Bottom" Style="{StaticResource SuccessButton}"/>
+                        <Button Grid.Column="4" Content="Limpiar filtros" Click="LimpiarFiltrosButton_Click"
+                                Width="125" VerticalAlignment="Bottom" Style="{StaticResource SecondaryButton}"/>
+                        <TextBlock x:Name="EstadoTextBlock" Grid.Column="5"
+                                   Text="Listo"
+                                   Foreground="{StaticResource MercoricaTextBrush}"
+                                   VerticalAlignment="Bottom"
+                                   Margin="12,0,0,8"/>
+                    </Grid>
+                </Border>
+
+                <WrapPanel>
+                    <Border Style="{StaticResource DashboardCard}">
+                        <StackPanel>
+                            <TextBlock Text="Consumo del día" Style="{StaticResource SectionTitle}"/>
+                            <TextBlock x:Name="ConsumoDiaTextBlock" Style="{StaticResource TotalAmountDisplay}"/>
+                            <TextBlock x:Name="TransaccionesDiaTextBlock" Foreground="{StaticResource MercoricaTextBrush}"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource DashboardCard}">
+                        <StackPanel>
+                            <TextBlock Text="Consumo del mes" Style="{StaticResource SectionTitle}"/>
+                            <TextBlock x:Name="ConsumoMesTextBlock" Style="{StaticResource TotalAmountDisplay}"/>
+                            <TextBlock x:Name="ComparacionMesTextBlock" Foreground="{StaticResource MercoricaTextBrush}"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource DashboardCard}">
+                        <StackPanel>
+                            <TextBlock Text="Periodo seleccionado" Style="{StaticResource SectionTitle}"/>
+                            <TextBlock x:Name="ConsumoPeriodoTextBlock" Style="{StaticResource TotalAmountDisplay}"/>
+                            <TextBlock x:Name="TransaccionesPeriodoTextBlock" Foreground="{StaticResource MercoricaTextBrush}"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource DashboardCard}">
+                        <StackPanel>
+                            <TextBlock Text="Último corte" Style="{StaticResource SectionTitle}"/>
+                            <TextBlock x:Name="UltimoCorteTextBlock" Style="{StaticResource TotalAmountDisplay}"/>
+                            <TextBlock x:Name="PeriodoCorteTextBlock" Foreground="{StaticResource MercoricaTextBrush}"/>
+                            <TextBlock x:Name="EstadoCorteTextBlock" FontWeight="Bold" Foreground="{StaticResource MercoricaGreenBrush}"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource DashboardCard}">
+                        <StackPanel>
+                            <TextBlock Text="Pendiente planilla" Style="{StaticResource SectionTitle}"/>
+                            <TextBlock x:Name="PendientePlanillaTextBlock" Style="{StaticResource TotalAmountDisplay}"/>
+                            <TextBlock x:Name="EmpleadosPendientesTextBlock" Foreground="{StaticResource MercoricaTextBrush}"/>
+                        </StackPanel>
+                    </Border>
+                    <Border x:Name="StockBajoCard" Style="{StaticResource DashboardCard}">
+                        <StackPanel>
+                            <TextBlock Text="Stock bajo" Style="{StaticResource SectionTitle}"/>
+                            <TextBlock x:Name="StockBajoTextBlock" Style="{StaticResource TotalAmountDisplay}"/>
+                            <TextBlock Text="Productos bajo umbral mínimo" Foreground="{StaticResource MercoricaTextBrush}"/>
+                        </StackPanel>
+                    </Border>
+                </WrapPanel>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource CardContainer}" Margin="0,0,7,14">
+                        <StackPanel>
+                            <TextBlock Text="Consumo por día" Style="{StaticResource SectionTitle}"/>
+                            <ItemsControl x:Name="ConsumoPorDiaItems">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,5">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="110"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="95"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding Label}" VerticalAlignment="Center"/>
+                                            <ProgressBar Grid.Column="1" Value="{Binding Percent}" Maximum="100" Height="18"/>
+                                            <TextBlock Grid.Column="2" Text="{Binding ValueText}" Margin="8,0,0,0" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock x:Name="SinConsumoDiaTextBlock" Text="No hay consumos registrados para el periodo seleccionado." Visibility="Collapsed"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource CardContainer}" Margin="7,0,0,14">
+                        <StackPanel>
+                            <TextBlock Text="Top 10 productos más vendidos" Style="{StaticResource SectionTitle}"/>
+                            <ItemsControl x:Name="TopProductosItems">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,5">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="210"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="80"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding Label}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                            <ProgressBar Grid.Column="1" Value="{Binding Percent}" Maximum="100" Height="18"/>
+                                            <TextBlock Grid.Column="2" Text="{Binding ValueText}" Margin="8,0,0,0" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource CardContainer}" Margin="0,0,7,14">
+                        <StackPanel>
+                            <TextBlock Text="Top 10 empleados por consumo" Style="{StaticResource SectionTitle}"/>
+                            <ItemsControl x:Name="TopEmpleadosItems">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,5">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="230"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="95"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding Label}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                            <ProgressBar Grid.Column="1" Value="{Binding Percent}" Maximum="100" Height="18"/>
+                                            <TextBlock Grid.Column="2" Text="{Binding ValueText}" Margin="8,0,0,0" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource CardContainer}" Margin="7,0,0,14">
+                        <StackPanel>
+                            <TextBlock Text="Consumo por departamento" Style="{StaticResource SectionTitle}"/>
+                            <ItemsControl x:Name="DepartamentosItems">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,5">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="210"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="95"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding Label}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                            <ProgressBar Grid.Column="1" Value="{Binding Percent}" Maximum="100" Height="18"/>
+                                            <TextBlock Grid.Column="2" Text="{Binding ValueText}" Margin="8,0,0,0" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock x:Name="SinDepartamentoTextBlock" Text="No hay datos de departamento disponibles." Visibility="Collapsed"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Row="2" Grid.ColumnSpan="2" Style="{StaticResource CardContainer}">
+                        <StackPanel>
+                            <TextBlock Text="Consumo por corte" Style="{StaticResource SectionTitle}"/>
+                            <ItemsControl x:Name="CortesItems">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,5">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="220"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="110"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding Label}" VerticalAlignment="Center"/>
+                                            <ProgressBar Grid.Column="1" Value="{Binding Percent}" Maximum="100" Height="18"/>
+                                            <TextBlock Grid.Column="2" Text="{Binding ValueText}" Margin="8,0,0,0" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <Border Style="{StaticResource CardContainer}">
+                    <StackPanel>
+                        <TextBlock Text="Últimos consumos" Style="{StaticResource SectionTitle}"/>
+                        <DataGrid x:Name="UltimosConsumosGrid" AutoGenerateColumns="False" IsReadOnly="True" MaxHeight="280">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Fecha" Binding="{Binding FechaTexto}" Width="130"/>
+                                <DataGridTextColumn Header="Recibo" Binding="{Binding NumeroRecibo}" Width="100"/>
+                                <DataGridTextColumn Header="Código" Binding="{Binding CodigoEmpleado}" Width="120"/>
+                                <DataGridTextColumn Header="Empleado" Binding="{Binding NombreEmpleado}" Width="*"/>
+                                <DataGridTextColumn Header="Total" Binding="{Binding TotalTexto}" Width="130"/>
+                                <DataGridTextColumn Header="Usuario" Binding="{Binding UsuarioRegistro}" Width="160"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Style="{StaticResource CardContainer}" Margin="0,0,7,0">
+                        <StackPanel>
+                            <TextBlock Text="Productos con stock bajo" Style="{StaticResource SectionTitle}"/>
+                            <DataGrid x:Name="StockBajoGrid" AutoGenerateColumns="False" IsReadOnly="True" MaxHeight="280">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Código" Binding="{Binding CodigoProducto}" Width="110"/>
+                                    <DataGridTextColumn Header="Producto" Binding="{Binding NombreProducto}" Width="*"/>
+                                    <DataGridTextColumn Header="Stock" Binding="{Binding StockActual}" Width="80"/>
+                                    <DataGridTextColumn Header="Mínimo" Binding="{Binding StockMinimo}" Width="80"/>
+                                    <DataGridTextColumn Header="Estado" Binding="{Binding Estado}" Width="100"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="1" Style="{StaticResource CardContainer}" Margin="7,0,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Cortes recientes" Style="{StaticResource SectionTitle}"/>
+                            <DataGrid x:Name="CortesGrid" AutoGenerateColumns="False" IsReadOnly="True" MaxHeight="280">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Periodo" Binding="{Binding PeriodoTexto}" Width="*"/>
+                                    <DataGridTextColumn Header="Generación" Binding="{Binding FechaGeneracionTexto}" Width="130"/>
+                                    <DataGridTextColumn Header="Total" Binding="{Binding TotalTexto}" Width="120"/>
+                                    <DataGridTextColumn Header="Empleados" Binding="{Binding EmpleadosIncluidos}" Width="90"/>
+                                    <DataGridTextColumn Header="Estado" Binding="{Binding Estado}" Width="100"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

@@ -290,4 +290,9 @@ D:\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\Point-of-Sale-P
 D:\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\obj\Debug\net8.0-windows\Views\CortesConsumoWindow.baml
 D:\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\obj\Debug\net8.0-windows\Views\CortesConsumoWindow.g.cs
 D:\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\obj\Debug\net8.0-windows\PulperiaPOS.sourcelink.json
+D:\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\obj\Debug\net8.0-windows\Resources\Styles.baml
 D:\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\bin\Debug\net8.0-windows\PulperiaPOS.exe
+D:\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\bin\Debug\net8.0-windows\Resources\MercoricaIcon.ico
+D:\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\obj\CodexBuild\Resources\MercoricaIcon.ico
+D:\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\obj\Debug\net8.0-windows\Views\DashboardAdministrativoWindow.baml
+D:\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\Point-of-Sale-POS-Associations\obj\Debug\net8.0-windows\Views\DashboardAdministrativoWindow.g.cs

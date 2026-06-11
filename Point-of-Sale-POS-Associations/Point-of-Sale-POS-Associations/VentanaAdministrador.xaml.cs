@@ -62,6 +62,13 @@ namespace PulperiaPOS
             VentasCrudWindow ventasCrudWindow = new VentasCrudWindow();
             ventasCrudWindow.ShowDialog();
         }
+
+        private void BtnDashboardAdministrativo_Click(object sender, RoutedEventArgs e)
+        {
+            DashboardAdministrativoWindow dashboard = new DashboardAdministrativoWindow();
+            dashboard.ShowDialog();
+        }
+
         private void BtnDonacionesPage_Click(object sender, RoutedEventArgs e)
         {
             DonacionesPage donacionesPage = new DonacionesPage();

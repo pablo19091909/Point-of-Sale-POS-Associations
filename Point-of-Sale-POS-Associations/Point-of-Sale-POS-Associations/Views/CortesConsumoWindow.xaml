@@ -7,7 +7,7 @@
         Title="Cortes de Consumo"
         WindowStartupLocation="CenterScreen"
         WindowState="Maximized"
-        Background="#FF144734"
+        Background="{StaticResource MercoricaBackgroundBrush}"
         Icon="{DynamicResource AppIcon}">
 
     <Window.Resources>
@@ -27,7 +27,7 @@
         <Style TargetType="DataGrid">
             <Setter Property="Background" Value="White"/>
             <Setter Property="RowBackground" Value="White"/>
-            <Setter Property="AlternatingRowBackground" Value="#FFF4F6F8"/>
+            <Setter Property="AlternatingRowBackground" Value="#F9FBFD"/>
             <Setter Property="GridLinesVisibility" Value="Horizontal"/>
             <Setter Property="HeadersVisibility" Value="Column"/>
             <Setter Property="CanUserAddRows" Value="False"/>
@@ -36,11 +36,11 @@
         </Style>
 
         <Style TargetType="DataGridColumnHeader">
-            <Setter Property="Background" Value="#e5eef7"/>
-            <Setter Property="Foreground" Value="#111827"/>
+            <Setter Property="Background" Value="{StaticResource MercoricaBlueBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
             <Setter Property="FontWeight" Value="Bold"/>
             <Setter Property="Padding" Value="8,6"/>
-            <Setter Property="BorderBrush" Value="#cbd5e1"/>
+            <Setter Property="BorderBrush" Value="{StaticResource MercoricaBlueSecondaryBrush}"/>
             <Setter Property="BorderThickness" Value="0,0,1,1"/>
         </Style>
     </Window.Resources>
@@ -54,7 +54,7 @@
         </Grid.RowDefinitions>
 
         <TextBlock Text="Cortes de Consumo Interno"
-                   Foreground="White"
+                   Foreground="{StaticResource MercoricaBlueBrush}"
                    FontSize="28"
                    FontWeight="Bold"
                    Margin="0,0,0,15"/>
@@ -87,10 +87,10 @@
                 <StackPanel Grid.Column="6" Orientation="Horizontal" Margin="15,0,0,0">
                     <Button Content="Buscar consumos pendientes" Click="BuscarPendientes_Click"
                             Width="180" Height="32" Margin="0,0,8,0"
-                            Background="#3498db" Foreground="White"/>
+                            Style="{StaticResource PrimaryButton}"/>
                     <Button Content="Crear corte" Click="CrearCorte_Click"
                             Width="110" Height="32"
-                            Background="#28a745" Foreground="White"/>
+                            Style="{StaticResource SuccessButton}"/>
                 </StackPanel>
 
                 <TextBlock x:Name="TotalPrevioTextBlock"
@@ -163,22 +163,22 @@
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                             <Button Content="Ver detalle" Click="VerDetalleCorte_Click"
                                     Width="100" Height="32" Margin="0,0,8,0"
-                                    Background="#3498db" Foreground="White"/>
+                                    Style="{StaticResource PrimaryButton}"/>
                             <Button Content="Exportar reporte" Click="ExportarReporte_Click"
                                     Width="120" Height="32" Margin="0,0,8,0"
-                                    Background="#17a2b8" Foreground="White"/>
+                                    Style="{StaticResource SecondaryButton}"/>
                             <Button Content="Exportar detalle" Click="ExportarDetalle_Click"
                                     Width="115" Height="32" Margin="0,0,8,0"
-                                    Background="#17a2b8" Foreground="White"/>
+                                    Style="{StaticResource SecondaryButton}"/>
                             <Button Content="Cerrar corte" Click="CerrarCorte_Click"
                                     Width="110" Height="32" Margin="0,0,8,0"
-                                    Background="#28a745" Foreground="White"/>
+                                    Style="{StaticResource SuccessButton}"/>
                             <Button Content="Anular corte" Click="AnularCorte_Click"
                                     Width="110" Height="32" Margin="0,0,8,0"
-                                    Background="#dc3545" Foreground="White"/>
+                                    Style="{StaticResource DangerButton}"/>
                             <Button Content="Refrescar" Click="Refrescar_Click"
                                     Width="90" Height="32"
-                                    Background="#6c757d" Foreground="White"/>
+                                    Style="{StaticResource SecondaryButton}"/>
                         </StackPanel>
                     </ScrollViewer>
                 </Grid>
@@ -242,13 +242,13 @@
 
         <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
             <TextBlock Text="CSV usa punto y coma para compatibilidad con Excel local."
-                       Foreground="LightGray"
+                       Foreground="{StaticResource MercoricaTextBrush}"
                        VerticalAlignment="Center"
                        FontStyle="Italic"
                        Margin="0,0,20,0"/>
             <Button Content="Volver" Click="Volver_Click"
                     Width="100" Height="36"
-                    Background="#fd7e14" Foreground="White"/>
+                    Style="{StaticResource WarningButton}"/>
         </StackPanel>
     </Grid>
 </Window>

@@ -8,6 +8,7 @@
 //------------------------------------------------------------------------------
 
 [assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("resources/icono.ico")]
+[assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("resources/mercoricaicon.ico")]
 [assembly: System.Windows.Resources.AssemblyAssociatedContentFileAttribute("resources/logo.png")]
 
 

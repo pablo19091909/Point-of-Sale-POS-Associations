@@ -6,11 +6,15 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
+    <ApplicationIcon>Resources\MercoricaIcon.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
     <None Remove="Imagenes\Blanco1.png" />
     <None Remove="Imagenes\Blanco3.png" />
+    <None Remove="Imagenes\MercoricaLogo.jpg" />
+    <None Remove="Imagenes\MercoricaLogo.png" />
+    <None Remove="Resources\MercoricaIcon.ico" />
     <None Remove="Resources\icono.ico" />
     <None Remove="Resources\logo.png" />
     <None Remove="Resources\Verde3_1bit.bmp" />
@@ -18,6 +22,9 @@
 
   <ItemGroup>
     <Content Include="Resources\icono.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\MercoricaIcon.ico">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Resources\logo.png">
@@ -34,6 +41,12 @@
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Imagenes\Blanco3.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Imagenes\MercoricaLogo.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Imagenes\MercoricaLogo.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
   </ItemGroup>

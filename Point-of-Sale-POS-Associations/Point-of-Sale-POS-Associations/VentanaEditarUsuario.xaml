@@ -6,63 +6,59 @@
         xmlns:local="clr-namespace:PulperiaPOS"
         mc:Ignorable="d"
         Title="Gestión de Usuario"
-        Height="420" Width="500"
+        Height="470" Width="560"
         Icon="{DynamicResource AppIcon}"
-        Background="#FF144734"
+        Background="{StaticResource MercoricaBackgroundBrush}"
         WindowStartupLocation="CenterScreen">
 
-    <Grid Margin="30">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <!-- Título -->
-            <RowDefinition Height="*"/>
-            <!-- Formulario -->
-            <RowDefinition Height="Auto"/>
-            <!-- Botones -->
-        </Grid.RowDefinitions>
+    <Grid Margin="24" Background="{StaticResource MercoricaBackgroundBrush}">
+        <Border Style="{StaticResource CardContainer}"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Center">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
 
-        <!-- Título -->
-        <TextBlock Text="Formulario de Usuario"
-                   FontSize="24"
-                   FontWeight="Bold"
-                   Foreground="White"
-                   HorizontalAlignment="Center"
-                   Margin="0,0,0,20"/>
+                <StackPanel Grid.Row="0">
+                    <TextBlock Text="Formulario de Usuario" Style="{StaticResource PageTitle}"/>
+                    <TextBlock Text="Complete los datos de acceso y el rol del usuario."
+                               Style="{StaticResource PageSubtitle}"/>
+                </StackPanel>
 
-        <!-- Formulario -->
-        <StackPanel Grid.Row="1" Margin="10,0" VerticalAlignment="Top">
-            <TextBlock Text="Nombre:" Foreground="White" FontWeight="SemiBold" Margin="0,0,0,5"/>
-            <TextBox x:Name="txtNombre" Height="30" Margin="0,0,0,10"/>
+                <StackPanel Grid.Row="1" Margin="0,4,0,0" VerticalAlignment="Top">
+                    <TextBlock Text="Nombre:" Style="{StaticResource FormLabel}"/>
+                    <TextBox x:Name="txtNombre" Style="{StaticResource FormTextBox}" Margin="0,0,0,8"/>
 
-            <TextBlock Text="Contraseña:" Foreground="White" FontWeight="SemiBold" Margin="0,0,0,5"/>
-            <PasswordBox x:Name="txtContrasena" Height="30" Margin="0,0,0,10"/>
+                    <TextBlock Text="Contraseña:" Style="{StaticResource FormLabel}"/>
+                    <PasswordBox x:Name="txtContrasena" Height="32" Margin="0,0,0,8"/>
 
-            <TextBlock Text="Rol:" Foreground="White" FontWeight="SemiBold" Margin="0,0,0,5"/>
-            <ComboBox x:Name="cmbRol" Height="30" Margin="0,0,0,10">
-                <ComboBoxItem Content="Administrador"/>
-                <ComboBoxItem Content="Anfitrion"/>
-            </ComboBox>
+                    <TextBlock Text="Rol:" Style="{StaticResource FormLabel}"/>
+                    <ComboBox x:Name="cmbRol" Style="{StaticResource FormComboBox}" Margin="0,0,0,8">
+                        <ComboBoxItem Content="Administrador"/>
+                        <ComboBoxItem Content="Anfitrion"/>
+                    </ComboBox>
 
-            <!-- Mensaje de error -->
-            <TextBlock x:Name="txtError"
-                       Foreground="Red"
-                       FontWeight="Bold"
-                       Margin="0,10,0,0"
-                       Visibility="Collapsed"/>
-        </StackPanel>
+                    <TextBlock x:Name="txtError"
+                               Foreground="{StaticResource MercoricaDangerBrush}"
+                               FontWeight="Bold"
+                               Margin="0,10,0,0"
+                               Visibility="Collapsed"/>
+                </StackPanel>
 
-        <!-- Botones -->
-        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,30,0,0">
-            <Button Content="Guardar"
-                    Click="BtnGuardar_Click"
-                    Width="100" Height="40"
-                    Background="#28a745" Foreground="White"
-                    Margin="5"/>
-            <Button Content="Cancelar"
-                    Click="BtnCancelar_Click"
-                    Width="100" Height="40"
-                    Background="#fd7e14" Foreground="White"
-                    Margin="5"/>
-        </StackPanel>
+                <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,22,0,0">
+                    <Button Content="Guardar"
+                            Click="BtnGuardar_Click"
+                            Width="110"
+                            Style="{StaticResource SuccessButton}"/>
+                    <Button Content="Cancelar"
+                            Click="BtnCancelar_Click"
+                            Width="110"
+                            Style="{StaticResource WarningButton}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
     </Grid>
 </Window>

@@ -8,7 +8,7 @@
         Title="Inventario" Height="500" Width="800"
         Icon="{DynamicResource AppIcon}"
         WindowStartupLocation="CenterScreen"
-        Background="#FF144734"
+        Background="{StaticResource MercoricaBackgroundBrush}"
         WindowState="Maximized"
         Loaded="Window_Loaded">
     
@@ -16,11 +16,21 @@
     <Grid Margin="20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
+        <Border Grid.Row="0" Style="{StaticResource CardContainer}">
+            <StackPanel>
+                <TextBlock Text="Inventario" Style="{StaticResource PageTitle}"/>
+                <TextBlock Text="Consulte productos, revise stock bajo y administre precios de venta."
+                           Style="{StaticResource PageSubtitle}"
+                           Margin="0"/>
+            </StackPanel>
+        </Border>
+
         <!-- Barra de búsqueda -->
-        <Grid Grid.Row="0" Margin="0,0,0,10">
+        <Grid Grid.Row="1" Margin="0,0,0,14">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
@@ -34,36 +44,36 @@
             <TextBox x:Name="txtBuscar" Grid.Column="0" Margin="0,0,10,0"
              Text="Buscar producto por código o nombre" Foreground="Gray"
              GotFocus="txtBuscar_GotFocus" LostFocus="txtBuscar_LostFocus"
-             TextChanged="txtBuscar_TextChanged" Height="30"/>
+             TextChanged="txtBuscar_TextChanged" Style="{StaticResource FormTextBox}"/>
 
             <!-- Botón Buscar -->
             <Button Content="Buscar" Click="BtnBuscar_Click" Grid.Column="1"
-            Margin="5,0" Width="80" Height="30" HorizontalAlignment="Left"/>
+            Margin="5,0" Width="80" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left"/>
 
             <!-- Botón Exportar PDF -->
             <Button Content="Exportar PDF" Click="BtnExportarPDF_Click"
-            Grid.Column="2" Margin="5,0" Width="110" Height="30"
-            Background="#28a745" Foreground="White" HorizontalAlignment="Left"/>
+            Grid.Column="2" Margin="5,0" Width="110"
+            Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left"/>
 
             <!-- Botón Agregar -->
             <Button x:Name="BtnAgregar" Content="Agregar" Click="BtnAgregar_Click"
-            Grid.Column="3" Margin="5,0" Width="90" Height="30"
-            Background="#28a745" Foreground="White" HorizontalAlignment="Left"/>
+            Grid.Column="3" Margin="5,0" Width="90"
+            Style="{StaticResource SuccessButton}" HorizontalAlignment="Left"/>
 
             <!-- Botón Refrescar -->
             <Button Content="Refrescar" Click="BtnRefrescar_Click"
-            Grid.Column="4" Margin="5,0" Width="90" Height="30"
+            Grid.Column="4" Margin="5,0" Width="90" Style="{StaticResource SecondaryButton}"
             HorizontalAlignment="Left"/>
 
             <!-- Botón Volver -->
             <Button Content="Volver" Click="BtnVolver_Click"
-            Grid.Column="5" Margin="5,0" Width="80" Height="30"
-            Background="#fd7e14" Foreground="White" HorizontalAlignment="Left"/>
+            Grid.Column="5" Margin="5,0" Width="80"
+            Style="{StaticResource WarningButton}" HorizontalAlignment="Left"/>
         </Grid>
 
         <!-- Tabla -->
         <DataGrid x:Name="dgInventario"
-                  Grid.Row="1"
+                  Grid.Row="2"
                   AutoGenerateColumns="False"
                   CanUserAddRows="False"
                   IsReadOnly="True"
@@ -75,18 +85,16 @@
                 <DataGridTextColumn Header="Proveedor" Binding="{Binding proveedor}" Width="*"/>
                 <DataGridTextColumn Header="Precio compra" Binding="{Binding costo}" Width="110"/>
                 <DataGridTextColumn Header="Precio venta" Binding="{Binding precio}" Width="110"/>
-                <DataGridTextColumn Header="Stock" Binding="{Binding stock}" Width="Auto"/>
-                <DataGridTextColumn Header="Vendido" Binding="{Binding vendido}" Width="Auto"/>
-                <DataGridTemplateColumn Header="Acciones">
+                <DataGridTextColumn Header="Stock" Binding="{Binding stock}" Width="80"/>
+                <DataGridTextColumn Header="Vendido" Binding="{Binding vendido}" Width="90"/>
+                <DataGridTemplateColumn Header="Acciones" Width="180">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <StackPanel Orientation="Horizontal">
-                                <Button Content="Editar" Click="BtnEditar_Click" Margin="2"
-                                        Background="#ffc107" Foreground="Black"/>
-                                <!-- Amarillo -->
-                                <Button Content="Eliminar" Click="BtnEliminar_Click" Margin="2"
-                                        Background="#dc3545" Foreground="White"/>
-                                <!-- Rojo -->
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Button Content="Editar" Click="BtnEditar_Click"
+                                        Style="{StaticResource TableWarningButton}" Width="74"/>
+                                <Button Content="Eliminar" Click="BtnEliminar_Click"
+                                        Style="{StaticResource TableDangerButton}" Width="82"/>
                             </StackPanel>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
